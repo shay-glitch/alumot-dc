@@ -152,13 +152,16 @@ details.d{border-bottom:1px solid var(--line)}.d summary{cursor:pointer;min-heig
 @media(max-width:860px){.who .do a,.who .do a:nth-child(n){grid-column:1/-1;min-height:500px;border-radius:24px}}
 @media(prefers-reduced-motion:reduce){.who .do img{transition:none}}
 
+
+/* Bring the illustrated collaboration options directly beneath the hero. */
+section.who{padding-block:clamp(56px,8vw,112px)}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header id="hd"><nav class="in" aria-label="Main menu">
 <a class="logo" href="#top"><svg viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 34Q15 26 15 19T5 4M16 34V2M28 34Q17 26 17 19T27 4"/></svg>Alumot DC</a>
-<a class="l m" href="#plain">How we work</a><a class="l m" href="#deal">What you get</a><a class="l m" href="#how">How it works</a><a class="l m" href="#check">Check your fit</a><a class="l m" href="#ask">Questions</a><a class="l m" href="#contact">Contact</a>
+<a class="l m" href="#together">Ways to work together</a><a class="l m" href="#deal">What you get</a><a class="l m" href="#how">How it works</a><a class="l m" href="#check">Check your fit</a><a class="l m" href="#ask">Questions</a><a class="l m" href="#contact">Contact</a>
 <a class="l" href="../" lang="he" hreflang="he">עברית</a>
 <details class="menu" id="menu"><summary>Menu</summary><div><a href="#plain">How we work</a><a href="#together">Four ways to work together</a><a href="#deal">What you get</a><a href="#how">How it works</a><a href="#check">Check your fit</a><a href="#ask">Questions</a><a href="#contact">Contact</a></div></details>
 </nav></header>
@@ -171,6 +174,12 @@ details.d{border-bottom:1px solid var(--line)}.d summary{cursor:pointer;min-heig
 <div class="act"><a class="btn" href="#check" data-t="site">Check if it fits you</a><a class="btn clear" href="mailto:shay@alumotdc.com,david@alumotdc.com">Email us</a></div></div>
 <button class="still" id="still" type="button" aria-pressed="false" aria-label="Stop the motion"><svg class="a" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><svg class="b" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg></button>
 </section>
+
+<section class="p who" id="together"><div class="in"><h2>What can we do together?</h2><div class="do">
+<a class="st" href="#check" data-t="site"><img src="../assets/do-site.webp" width="1280" height="1060" alt="" loading="lazy"><h3>Build a farm at your place</h3><p>For a kibbutz, moshav, council, factory or industrial park. You give space and spare power, we bring and run the computers. Next step: a short check, with no commitment.<strong>Take the short fit check</strong></p></a>
+<a class="so" href="#check" data-t="site"><img src="../assets/do-solar.webp" width="1100" height="619" alt="" loading="lazy"><h3>Add solar power</h3><p>Have a free roof or land? We will check whether solar and batteries are worth adding, to supply part of the farm's power. Next step: tell us what you have.<strong>Tell us what you have</strong></p></a>
+<a class="dk" href="#check" data-t="gpu"><img src="../assets/do-gpu.webp" width="920" height="1180" alt="" loading="lazy"><h3>Use the computers</h3><p>For companies and researchers who need AI computing. AI servers are powerful computers with GPU processors. Next step: tell us what you run, and we will say plainly what is available.<strong>Tell us what you run</strong></p></a>
+<a class="dk lo" href="#check" data-t="deal"><img src="../assets/do-net.webp" width="1500" height="778" alt="" loading="lazy"><h3>Invest or join</h3><p>For investors, equipment suppliers, operators and energy partners. Next step: start a conversation by email with Shay and David.<strong>Start a conversation by email</strong></p></a></div></div></section>
 
 <section class="plain" id="plain"><div class="in">
 <h2>In Plain Terms:<br>How We Work Together</h2>
@@ -189,11 +198,7 @@ details.d{border-bottom:1px solid var(--line)}.d summary{cursor:pointer;min-heig
 <section class="room" id="room" aria-label="Inside the farm"><div class="s"><div class="f"><img src="../assets/inside.webp" width="2560" height="1440" loading="lazy" alt="A narrow aisle between server racks, with a door open onto a wheat field"><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-wide="../assets/inside.mp4"></video></div></div></section>
 <p class="cap soft">The pictures and films on this site are AI-made visualizations, not photographs of an existing site.</p>
 
-<section class="p who" id="together"><div class="in"><h2>What can we do together?</h2><div class="do">
-<a class="st" href="#check" data-t="site"><img src="../assets/do-site.webp" width="1280" height="1060" alt="" loading="lazy"><h3>Build a farm at your place</h3><p>For a kibbutz, moshav, council, factory or industrial park. You give space and spare power, we bring and run the computers. Next step: a short check, with no commitment.<strong>Take the short fit check</strong></p></a>
-<a class="so" href="#check" data-t="site"><img src="../assets/do-solar.webp" width="1100" height="619" alt="" loading="lazy"><h3>Add solar power</h3><p>Have a free roof or land? We will check whether solar and batteries are worth adding, to supply part of the farm's power. Next step: tell us what you have.<strong>Tell us what you have</strong></p></a>
-<a class="dk" href="#check" data-t="gpu"><img src="../assets/do-gpu.webp" width="920" height="1180" alt="" loading="lazy"><h3>Use the computers</h3><p>For companies and researchers who need AI computing. AI servers are powerful computers with GPU processors. Next step: tell us what you run, and we will say plainly what is available.<strong>Tell us what you run</strong></p></a>
-<a class="dk lo" href="#check" data-t="deal"><img src="../assets/do-net.webp" width="1500" height="778" alt="" loading="lazy"><h3>Invest or join</h3><p>For investors, equipment suppliers, operators and energy partners. Next step: start a conversation by email with Shay and David.<strong>Start a conversation by email</strong></p></a></div></div></section>
+
 
 <section class="open" id="open"><div class="s"><h2>What’s inside</h2><div class="b"><canvas id="oc" width="1200" height="675" role="img" aria-label="Moving illustration: a small farm opens into its parts. Solar panels and roof rise, the front folds down, showing server racks and a cooling unit."></canvas><dl><div class="r" style="top:6%;--w:4%"><dt>Solar panels</dt><dd>Where the roof and the connection suit it.</dd></div><div class="r" style="top:26.5%;--w:4%"><dt>A closed shell</dt><dd>Noise and access hours are agreed with you first.</dd></div><div class="k" style="top:50%;--w:4%"><dt>GPU servers</dt><dd>Powerful computers for AI work, rendering and research. A GPU is the heavy processor inside.</dd></div><div class="r" style="top:52%;--w:8%"><dt>Cooling</dt><dd>Designed for the place, after the check.</dd></div></dl></div><p class="c">Illustration. The actual equipment is set after a site check.</p></div></section>
 
