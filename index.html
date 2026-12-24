@@ -152,32 +152,15 @@ details.d{border-bottom:1px solid var(--line)}.d summary{cursor:pointer;min-heig
 @media(max-width:860px){.who .do a,.who .do a:nth-child(n){grid-column:1/-1;min-height:500px;border-radius:24px}}
 @media(prefers-reduced-motion:reduce){.who .do img{transition:none}}
 
-/* Community economics — shared typographic and material language. */
-.eco{padding-block:clamp(58px,8vw,126px);background:var(--mist)}
-.eco .eco-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,5vw,80px);align-items:end}
-.eco .eco-head h2{max-width:12ch}
-.eco .eco-head p{max-width:43ch}
-.eco .eco-ledger{margin-top:clamp(34px,5vw,62px);padding:clamp(26px,4vw,60px);border-radius:28px;background:var(--night);color:var(--paper)}
-.eco .eco-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
-.eco .eco-cell{border-top:1px solid #ffffff36;padding-top:18px}
-.eco .eco-size{font-size:17px;color:#c8d2da}
-.eco .eco-amount{display:block;font-size:clamp(36px,4.3vw,62px);font-weight:600;letter-spacing:-.025em;line-height:1.13;margin-block:12px 4px;font-variant-numeric:tabular-nums}
-.eco .eco-unit{color:#c8d2da;font-size:16px}
-.eco .eco-year{color:var(--lamp);font-weight:600;font-size:18px;margin-top:8px}
-.eco .eco-foot{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:clamp(28px,4vw,48px);padding-top:24px;border-top:1px solid #ffffff36;flex-wrap:wrap}
-.eco .eco-foot p{font-size:15px;line-height:1.6;max-width:66ch;color:#c8d2da;flex:1 1 340px}
-.eco .eco-foot .btn{flex:none;white-space:nowrap}
-.eco .eco-assumptions{font-size:15px;color:var(--soft);margin-top:20px;max-width:74ch}
-@media(max-width:680px){.eco .eco-head{grid-template-columns:1fr;gap:14px}.eco .eco-grid{grid-template-columns:1fr;gap:24px}.eco .eco-cell{padding-top:16px}.eco .eco-ledger{border-radius:24px}.eco .eco-foot{gap:16px}.eco .eco-foot .btn{width:100%}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header id="hd"><nav class="in" aria-label="תפריט ראשי">
 <a class="logo" href="#top"><svg viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 34Q15 26 15 19T5 4M16 34V2M28 34Q17 26 17 19T27 4"/></svg>אלומות DC</a>
-<a class="l m" href="#plain">מה עושים יחד</a><a class="l m" href="#potential">פוטנציאל כלכלי</a><a class="l m" href="#how">איך זה עובד</a><a class="l m" href="#check">בדיקת התאמה</a><a class="l m" href="#ask">שאלות</a><a class="l m" href="#contact">יצירת קשר</a>
+<a class="l m" href="#plain">מה עושים יחד</a><a class="l m" href="#deal">מה יוצא לכם</a><a class="l m" href="#how">איך זה עובד</a><a class="l m" href="#check">בדיקת התאמה</a><a class="l m" href="#ask">שאלות</a><a class="l m" href="#contact">יצירת קשר</a>
 <a class="l" href="en/" lang="en" hreflang="en">English</a>
-<details class="menu" id="menu"><summary>תפריט</summary><div><a href="#plain">מה עושים יחד</a><a href="#together">ארבעה מסלולים</a><a href="#potential">פוטנציאל כלכלי ומחשבון</a><a href="#deal">מה יוצא לכם</a><a href="#how">איך זה עובד</a><a href="#check">בדיקת התאמה</a><a href="#ask">שאלות</a><a href="#contact">יצירת קשר</a></div></details>
+<details class="menu" id="menu"><summary>תפריט</summary><div><a href="#plain">מה עושים יחד</a><a href="#together">ארבעה מסלולים</a><a href="#deal">מה יוצא לכם</a><a href="#how">איך זה עובד</a><a href="#check">בדיקת התאמה</a><a href="#ask">שאלות</a><a href="#contact">יצירת קשר</a></div></details>
 </nav></header>
 <main id="main">
 <section class="hero" id="top">
@@ -202,13 +185,7 @@ details.d{border-bottom:1px solid var(--line)}.d summary{cursor:pointer;min-heig
 
 <section class="say in"><h2>מה זה חוות שרתים?</h2><p class="lead soft">חדר או מכולה עם מחשבים חזקים. חברות וגופי מחקר משלמים כדי להשתמש בהם מרחוק, בעיקר לבינה מלאכותית.</p><p class="lead soft" style="margin-top:1em">לא צריך להקים מבנה גדול. מתחילים בחדר אחד או במכולה אחת, על החשמל שכבר מגיע ליישוב.</p></section>
 
-<section class="eco" id="potential" aria-labelledby="eco-title"><div class="in">
-<div class="eco-head"><h2 id="eco-title">מה הפוטנציאל<br>ליישוב שלכם?</h2><p class="lead soft">שטח פנוי וחיבור חשמל יכולים להפוך להכנסה. בוחרים יחד בין שכירות, תשלום בגין חשמל בכפוף לאישורים, או השתתפות בהכנסות.</p></div>
-<div class="eco-ledger">
-<div class="eco-grid"><div class="eco-cell"><p class="eco-size"><bdi>40 kW</bdi> · הספק מחשוב</p><strong class="eco-amount"><bdi>₪2,752</bdi></strong><p class="eco-unit">תרומה חודשית משוערת</p><p class="eco-year"><bdi>₪33,024</bdi> בשנה</p></div><div class="eco-cell"><p class="eco-size"><bdi>100 kW</bdi> · הספק מחשוב</p><strong class="eco-amount"><bdi>₪5,380</bdi></strong><p class="eco-unit">תרומה חודשית משוערת</p><p class="eco-year"><bdi>₪64,560</bdi> בשנה</p></div><div class="eco-cell"><p class="eco-size"><bdi>250 kW</bdi> · הספק מחשוב</p><strong class="eco-amount"><bdi>₪11,950</bdi></strong><p class="eco-unit">תרומה חודשית משוערת</p><p class="eco-year"><bdi>₪143,400</bdi> בשנה</p></div></div>
-<div class="eco-foot"><p>תרחישים להמחשה בלבד, לפני מס, מימון והוצאות נוספות. לא תחזית הכנסה או הבטחת תשואה.</p><a class="btn lamp" href="/calculator/">חשבו את הפוטנציאל שלכם</a></div></div>
-<p class="eco-assumptions">קילוואט (kW) הוא יחידת הספק: כמה חשמל החיבור יכול לספק בכל רגע. הנחות זהות בכל הדוגמאות: עומס ממוצע 80%, פעילות 24/7, מקדם קירור ותשתיות 1.5, שכירות חודשית ₪1,000 ועלות חשמל ₪0.50 מול תקבול ₪0.55 לקוט״ש. מרווח חשמל מותנה בזכויות ובאישורים; בפועל התוצאה עשויה להיות נמוכה יותר או שלילית.</p>
-</div></section>
+
 <section class="room" id="room" aria-label="בתוך החווה"><div class="s"><div class="f"><img src="assets/inside.webp" width="2560" height="1440" loading="lazy" alt="מסדרון צר בין ארונות שרתים, ובקצהו דלת פתוחה אל שדה חיטה"><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-wide="assets/inside.mp4"></video></div></div></section>
 <p class="cap soft">התמונות והסרטונים באתר הם הדמיות שנוצרו ב-AI, לא צילום של אתר קיים.</p>
 
