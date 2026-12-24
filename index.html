@@ -11,7 +11,7 @@
 <meta property="og:title" content="אלומות DC | יש לכם מקום וחשמל? נקים חוות שרתים"><meta property="og:description" content="אתם נותנים מקום וחשמל, אנחנו מביאים ומפעילים את המחשבים, והיישוב מקבל תשלום. מתחילים בשיחה, בלי התחייבות.">
 <meta property="og:image" content="https://alumotdc.com/assets/share3-he.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="אלומות DC. יש לכם מקום וחשמל? נקים חוות שרתים."><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#6f97c6">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Alumot DC","alternateName":"אלומות DC","url":"https://alumotdc.com/","email":"shay@alumotdc.com","description":"Small distributed AI server farms in kibbutzim, moshavim and councils in Israel.","areaServed":"IL"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Alumot DC","alternateName":"אלומות DC","url":"https://alumotdc.com/","email":["shay@alumotdc.com","david@alumotdc.com"],"description":"Small distributed AI server farms in kibbutzim, moshavim and councils in Israel.","areaServed":"IL","founder":[{"@type":"Person","name":"Shay Hershcovich"},{"@type":"Person","name":"David Binyamini"}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -2 40 40'%3E%3Crect x='-4' y='-2' width='40' height='40' rx='9' fill='%230d151c'/%3E%3Cpath d='M4 34Q15 26 15 19T5 4M16 34V2M28 34Q17 26 17 19T27 4' fill='none' stroke='%23f4a83c' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/plex-he-600.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -58,7 +58,12 @@ video{opacity:0;transition:opacity .8s}video.go{opacity:1}
 .still{position:absolute;inset-inline-end:var(--g);bottom:24px;width:46px;height:46px;border:0;border-radius:50%;background:#08111a73;color:#fff;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);cursor:pointer;display:grid;place-items:center}
 .still svg{width:16px;height:16px;fill:currentColor}.still .b{display:none}html.still .still .a{display:none}html.still .still .b{display:block}
 
-.say{padding-block:clamp(110px,17vw,250px) clamp(70px,9vw,130px);text-align:center}
+.plain{padding-block:clamp(64px,8vw,120px);background:var(--mist)}
+.plain h2{margin-bottom:clamp(16px,2vw,24px)}.plain .lead{max-width:40em;margin-bottom:clamp(32px,4vw,56px)}
+.plain3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.5vw,56px)}
+.plain3 article{border-top:2px solid var(--ink);padding-top:20px}.plain3 h3{margin-bottom:12px;font-size:clamp(22px,2vw,28px)}.plain3 p{color:var(--soft)}
+.gloss{margin-top:clamp(28px,3.5vw,48px);max-width:62ch;color:var(--soft)}
+.say{padding-block:clamp(70px,9vw,130px);text-align:center}
 .say h2{margin-bottom:clamp(20px,2.4vw,36px)}.say .lead{max-width:36em;margin:auto}
 .room{height:220vh;position:relative}.room .s{position:sticky;top:0;height:100vh;overflow:hidden}
 .room .f{position:absolute;inset:0;overflow:hidden;clip-path:inset(var(--y,16%) var(--x,14%) round var(--r,28px));background:#15110c}
@@ -120,7 +125,7 @@ details.d{border-bottom:1px solid var(--line)}.d summary{cursor:pointer;min-heig
 .fin{background:var(--night);color:#c3ccd4;font-size:15px;padding-block:26px}.fin .in{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center}.fin p{max-width:62ch}.fin a{display:inline-flex;align-items:center;min-height:44px}.fin .g{margin-inline-start:auto;display:flex;gap:20px}
 .bar{display:none}
 @media(max-width:900px){nav .l.m{display:none}.menu{display:block}nav{gap:4px 22px}
-.duo,.chk form,.ask .in,.who a{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.res{position:static}
+.duo,.chk form,.ask .in,.who a,.plain3{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.res{position:static}
 .bar{position:fixed;inset:auto 0 0;z-index:15;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#ffffffd9;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);transform:translateY(110%);transition:transform .35s,visibility .35s;visibility:hidden}.bar.on{transform:none;visibility:visible}.bar .btn{min-height:50px;padding:0 10px}.fin{padding-bottom:104px}.net .x{bottom:96px}.still{bottom:20px}.room{height:170vh}}
 @media(max-aspect-ratio:1/1){.net svg.v{height:60%}.net .s::after{inset:38% 0 0;background:linear-gradient(#08111a00,#08111a 57%)}}
 @media(max-width:480px){.steps,.names{grid-template-columns:minmax(0,1fr)}.hero .act .btn{padding:0 22px}.fin .g{margin:0}}
@@ -170,19 +175,30 @@ details.d{border-bottom:1px solid var(--line)}.d summary{cursor:pointer;min-heig
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header id="hd"><nav class="in" aria-label="תפריט ראשי">
 <a class="logo" href="#top"><svg viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 34Q15 26 15 19T5 4M16 34V2M28 34Q17 26 17 19T27 4"/></svg>אלומות DC</a>
-<a class="l m" href="#potential">פוטנציאל כלכלי</a><a class="l m" href="#how">איך זה עובד</a><a class="l m" href="#check">בדיקת התאמה</a><a class="l m" href="#ask">שאלות</a><a class="l m" href="#contact">יצירת קשר</a>
+<a class="l m" href="#plain">מה עושים יחד</a><a class="l m" href="#potential">פוטנציאל כלכלי</a><a class="l m" href="#how">איך זה עובד</a><a class="l m" href="#check">בדיקת התאמה</a><a class="l m" href="#ask">שאלות</a><a class="l m" href="#contact">יצירת קשר</a>
 <a class="l" href="en/" lang="en" hreflang="en">English</a>
-<details class="menu" id="menu"><summary>תפריט</summary><div><a href="#together">מה אפשר לעשות יחד</a><a href="#potential">פוטנציאל כלכלי ומחשבון</a><a href="#deal">מה יוצא לכם</a><a href="#how">איך זה עובד</a><a href="#check">בדיקת התאמה</a><a href="#ask">שאלות</a><a href="#contact">יצירת קשר</a></div></details>
+<details class="menu" id="menu"><summary>תפריט</summary><div><a href="#plain">מה עושים יחד</a><a href="#together">ארבעה מסלולים</a><a href="#potential">פוטנציאל כלכלי ומחשבון</a><a href="#deal">מה יוצא לכם</a><a href="#how">איך זה עובד</a><a href="#check">בדיקת התאמה</a><a href="#ask">שאלות</a><a href="#contact">יצירת קשר</a></div></details>
 </nav></header>
 <main id="main">
 <section class="hero" id="top">
 <picture><source media="(max-aspect-ratio:1/1)" srcset="assets/tall.webp"><img src="assets/hero.webp" width="2560" height="1440" alt="חוות שרתים קטנה בקצה שדה חיטה בגליל, עם זריחה" fetchpriority="high"></picture>
 <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-wide="assets/hero.mp4" data-tall="assets/tall.mp4"></video>
 <div class="t"><h1>יש לכם מקום וחשמל?<br>נקים חוות שרתים.</h1>
-<p class="lead">אנחנו מביאים מחשבים חזקים לבינה מלאכותית ומפעילים אותם אצלכם. היישוב מקבל תשלום.</p>
-<div class="act"><a class="btn" href="#check" data-t="site">בודקים אם זה מתאים לכם</a><a class="btn clear" target="_blank" rel="noopener" href="https://wa.me/972508431473">WhatsApp לשי</a></div></div>
+<p class="lead">אנחנו מביאים מחשבים חזקים לבינה מלאכותית ומפעילים אותם אצלכם על חשמל שכבר קיים. היישוב מקבל תשלום.</p>
+<div class="act"><a class="btn" href="#check" data-t="site">בודקים אם זה מתאים לכם</a><a class="btn clear" href="mailto:shay@alumotdc.com,david@alumotdc.com">כתבו לנו במייל</a></div></div>
 <button class="still" id="still" type="button" aria-pressed="false" aria-label="עצירת התנועה"><svg class="a" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><svg class="b" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg></button>
 </section>
+
+<section class="plain" id="plain"><div class="in">
+<h2>במילים פשוטות:<br>מה עושים יחד?</h2>
+<p class="lead">שלושה דברים, בלי ז'רגון. היישוב מביא מקום וחשמל שכבר יש. אנחנו מביאים את החווה ואת התפעול. היישוב מקבל הכנסה חודשית, עם דרך לצאת.</p>
+<div class="plain3">
+<article><h3>מה היישוב מביא</h3><p>חדר תעשייתי שאינו בשימוש, או שטח למכולה. וגם הספק חשמל פנוי שכבר קיים בחיבור: קילוואט שהחיבור יכול לספק, ואתם לא צורכים עכשיו.</p></article>
+<article><h3>מה אלומות DC מביאה</h3><p>חדר או מכולת שרתי AI מוכנים לעבודה: תכנון, אישורים, ציוד, התקנה ותפעול מרחוק. היישוב לא משקיע כסף בהקמה.</p></article>
+<article><h3>מה היישוב מקבל</h3><p>הכנסה חודשית קבועה: שכירות קבועה, אחוז מההכנסות או שילוב. את החשמל מודדים במונה נפרד ומתחשבנים עליו בנפרד. אם עוצרים, מפנים את הציוד ומחזירים את המקום.</p></article>
+</div>
+<p class="gloss">שרתי AI הם מחשבים שמיועדים להריץ בינה מלאכותית. המעבדים החזקים שבתוכם נקראים GPU. בעברית פשוטה: זה כוח מחשוב כבד, לא מחשב משרדי.</p>
+</div></section>
 
 <section class="say in"><h2>מה זה חוות שרתים?</h2><p class="lead soft">חדר או מכולה עם מחשבים חזקים. חברות וגופי מחקר משלמים כדי להשתמש בהם מרחוק, בעיקר לבינה מלאכותית.</p><p class="lead soft" style="margin-top:1em">לא צריך להקים מבנה גדול. מתחילים בחדר אחד או במכולה אחת, על החשמל שכבר מגיע ליישוב.</p></section>
 
@@ -191,22 +207,22 @@ details.d{border-bottom:1px solid var(--line)}.d summary{cursor:pointer;min-heig
 <div class="eco-ledger">
 <div class="eco-grid"><div class="eco-cell"><p class="eco-size"><bdi>40 kW</bdi> · הספק מחשוב</p><strong class="eco-amount"><bdi>₪2,752</bdi></strong><p class="eco-unit">תרומה חודשית משוערת</p><p class="eco-year"><bdi>₪33,024</bdi> בשנה</p></div><div class="eco-cell"><p class="eco-size"><bdi>100 kW</bdi> · הספק מחשוב</p><strong class="eco-amount"><bdi>₪5,380</bdi></strong><p class="eco-unit">תרומה חודשית משוערת</p><p class="eco-year"><bdi>₪64,560</bdi> בשנה</p></div><div class="eco-cell"><p class="eco-size"><bdi>250 kW</bdi> · הספק מחשוב</p><strong class="eco-amount"><bdi>₪11,950</bdi></strong><p class="eco-unit">תרומה חודשית משוערת</p><p class="eco-year"><bdi>₪143,400</bdi> בשנה</p></div></div>
 <div class="eco-foot"><p>תרחישים להמחשה בלבד, לפני מס, מימון והוצאות נוספות. לא תחזית הכנסה או הבטחת תשואה.</p><a class="btn lamp" href="/calculator/">חשבו את הפוטנציאל שלכם</a></div></div>
-<p class="eco-assumptions">הנחות זהות בכל הדוגמאות: עומס ממוצע 80%, פעילות 24/7, מקדם קירור ותשתיות 1.5, שכירות חודשית ₪1,000 ועלות חשמל ₪0.50 מול תקבול ₪0.55 לקוט״ש. מרווח חשמל מותנה בזכויות ובאישורים; בפועל התוצאה עשויה להיות נמוכה יותר או שלילית.</p>
+<p class="eco-assumptions">קילוואט (kW) הוא יחידת הספק: כמה חשמל החיבור יכול לספק בכל רגע. הנחות זהות בכל הדוגמאות: עומס ממוצע 80%, פעילות 24/7, מקדם קירור ותשתיות 1.5, שכירות חודשית ₪1,000 ועלות חשמל ₪0.50 מול תקבול ₪0.55 לקוט״ש. מרווח חשמל מותנה בזכויות ובאישורים; בפועל התוצאה עשויה להיות נמוכה יותר או שלילית.</p>
 </div></section>
 <section class="room" id="room" aria-label="בתוך החווה"><div class="s"><div class="f"><img src="assets/inside.webp" width="2560" height="1440" loading="lazy" alt="מסדרון צר בין ארונות שרתים, ובקצהו דלת פתוחה אל שדה חיטה"><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-wide="assets/inside.mp4"></video></div></div></section>
 <p class="cap soft">התמונות והסרטונים באתר הם הדמיות שנוצרו ב-AI, לא צילום של אתר קיים.</p>
 
 <section class="p who" id="together"><div class="in"><h2>מה אפשר לעשות יחד?</h2><div class="do">
-<a class="st" href="#check" data-t="site"><img src="assets/do-site.webp" width="1280" height="1060" alt="" loading="lazy"><h3>להקים חווה ביישוב</h3><p>לקיבוץ, מושב, מועצה או מפעל. אתם נותנים מקום וחשמל, אנחנו מביאים ומפעילים את המחשבים, והיישוב מקבל תשלום לפי הסכם.<strong>בודקים אם זה מתאים לכם</strong></p></a>
-<a class="so" href="#check" data-t="site"><img src="assets/do-solar.webp" width="1100" height="619" alt="" loading="lazy"><h3>לשלב חשמל סולארי</h3><p>יש גג או שטח פנוי? נבדוק אם כדאי להוסיף סולארי וסוללות, שיספקו חלק מהחשמל של החווה.<strong>ספרו לנו מה יש לכם</strong></p></a>
-<a class="dk" href="#check" data-t="gpu"><img src="assets/do-gpu.webp" width="920" height="1180" alt="" loading="lazy"><h3>להשתמש במחשבים</h3><p>לחברות ולגופי מחקר שצריכים מחשבים חזקים לבינה מלאכותית, בישראל.<strong>ספרו לנו מה אתם צריכים</strong></p></a>
-<a class="dk lo" href="#check" data-t="deal"><img src="assets/do-net.webp" width="1500" height="778" alt="" loading="lazy"><h3>להשקיע או להצטרף</h3><p>למשקיעים, לספקי ציוד, לחברות תפעול וליזמי אנרגיה.<strong>בואו נדבר</strong></p></a></div></div></section>
+<a class="st" href="#check" data-t="site"><img src="assets/do-site.webp" width="1280" height="1060" alt="" loading="lazy"><h3>להקים חווה ביישוב</h3><p>לקיבוץ, מושב, מועצה, מפעל או פארק תעשייה. אתם נותנים מקום וחשמל פנוי, אנחנו מביאים ומפעילים את המחשבים. הצעד הבא: בדיקה קצרה, בלי התחייבות.<strong>לבדיקת התאמה קצרה</strong></p></a>
+<a class="so" href="#check" data-t="site"><img src="assets/do-solar.webp" width="1100" height="619" alt="" loading="lazy"><h3>לשלב חשמל סולארי</h3><p>יש גג או שטח פנוי? נבדוק אם כדאי להוסיף סולארי וסוללות, שיספקו חלק מהחשמל של החווה. הצעד הבא: ספרו לנו מה יש אצלכם.<strong>ספרו לנו מה יש לכם</strong></p></a>
+<a class="dk" href="#check" data-t="gpu"><img src="assets/do-gpu.webp" width="920" height="1180" alt="" loading="lazy"><h3>להשתמש במחשבים</h3><p>לחברות ולגופי מחקר שצריכים כוח מחשוב ל-AI. שרתי AI הם מחשבים חזקים עם מעבדי GPU. הצעד הבא: ספרו מה אתם מריצים, ונגיד ביושר מה זמין.<strong>ספרו מה אתם מריצים</strong></p></a>
+<a class="dk lo" href="#check" data-t="deal"><img src="assets/do-net.webp" width="1500" height="778" alt="" loading="lazy"><h3>להשקיע או להצטרף</h3><p>למשקיעים, לספקי ציוד, לחברות תפעול ולשותפי אנרגיה. הצעד הבא: פותחים שיחה במייל עם שי ודוד.<strong>פותחים שיחה במייל</strong></p></a></div></div></section>
 
-<section class="open" id="open"><div class="s"><h2>מה יש בפנים</h2><div class="b"><canvas id="oc" width="1200" height="675" role="img" aria-label="איור נע: חווה קטנה נפתחת לחלקים. פאנלים סולאריים וגג עולים, החזית נפתחת, ובפנים ארונות שרתים ויחידת קירור."></canvas><dl><div class="r" style="top:6%;--w:4%"><dt>פאנלים סולאריים</dt><dd>היכן שהגג והחיבור מתאימים.</dd></div><div class="r" style="top:26.5%;--w:4%"><dt>מעטפת סגורה</dt><dd>רעש ושעות גישה מסכמים איתכם מראש.</dd></div><div class="k" style="top:50%;--w:4%"><dt>שרתי GPU</dt><dd>לעבודות AI, לעיבוד גרפי ולמחקר.</dd></div><div class="r" style="top:52%;--w:8%"><dt>קירור</dt><dd>מתוכנן לפי המקום, אחרי הבדיקה.</dd></div></dl></div><p class="c">הדמיה. הציוד בפועל נקבע אחרי בדיקת המקום.</p></div></section>
+<section class="open" id="open"><div class="s"><h2>מה יש בפנים</h2><div class="b"><canvas id="oc" width="1200" height="675" role="img" aria-label="איור נע: חווה קטנה נפתחת לחלקים. פאנלים סולאריים וגג עולים, החזית נפתחת, ובפנים ארונות שרתים ויחידת קירור."></canvas><dl><div class="r" style="top:6%;--w:4%"><dt>פאנלים סולאריים</dt><dd>היכן שהגג והחיבור מתאימים.</dd></div><div class="r" style="top:26.5%;--w:4%"><dt>מעטפת סגורה</dt><dd>רעש ושעות גישה מסכמים איתכם מראש.</dd></div><div class="k" style="top:50%;--w:4%"><dt>שרתי GPU</dt><dd>מחשבים חזקים לבינה מלאכותית, לעיבוד גרפי ולמחקר. GPU הוא המעבד הכבד שבתוכם.</dd></div><div class="r" style="top:52%;--w:8%"><dt>קירור</dt><dd>מתוכנן לפי המקום, אחרי הבדיקה.</dd></div></dl></div><p class="c">הדמיה. הציוד בפועל נקבע אחרי בדיקת המקום.</p></div></section>
 
 <section class="net" id="net"><div class="s">
 <svg class="v" id="v" viewBox="0 0 1536 864" preserveAspectRatio="xMidYMid slice" role="img" aria-label="עמק בשעת ערב. חמש חוות קטנות נדלקות בשדות ומתחברות בקווי אור."><image href="assets/night-off.webp" width="1536" height="864"/><image class="farm" href="assets/farm0.webp" x="0.00" y="380.40" width="439.20" height="231.00"/><image class="farm" href="assets/farm1.webp" x="424.20" y="297.60" width="297.60" height="163.20"/><image class="farm" href="assets/farm2.webp" x="598.20" y="359.40" width="372.00" height="231.00"/><image class="farm" href="assets/farm3.webp" x="1051.80" y="324.00" width="322.20" height="190.20"/><image class="farm" href="assets/farm4.webp" x="1048.20" y="400.80" width="483.60" height="312.60"/><g id="arcs"></g></svg>
-<div class="x" id="x1"><h2>הרבה חוות. רשת אחת.</h2><p class="lead">זה היעד שלנו: חוות קטנות ביישובים שונים, מחוברות באינטרנט מהיר, שעובדות יחד כמו חווה אחת גדולה.</p></div>
+<div class="x" id="x1"><h2>הרבה חוות. רשת אחת.</h2><p class="lead">רשת מבוזרת פירושה כמה חוות קטנות במקומות שונים, במקום בניין אחד גדול. זה היעד: חוות ביישובים שונים, מחוברות באינטרנט מהיר, שעובדות יחד כמו חווה אחת גדולה.</p></div>
 <div class="x out" id="x2"><h2>חווה אחת נעצרת. השאר ממשיכות.</h2><p class="lead">ככה זה מתוכנן לעבוד: כשמטפלים בחווה אחת, העבודה שלה עוברת לאחרות.</p><button class="btn lamp" id="cut" type="button" aria-pressed="false"></button><p class="note" id="status" aria-live="polite"></p></div>
 </div></section>
 
@@ -239,7 +255,7 @@ details.d{border-bottom:1px solid var(--line)}.d summary{cursor:pointer;min-heig
 <div class="q">
 <fieldset><legend>אני כאן בתור</legend><div class="chips"><label><input type="radio" name="tr" value="site" id="tr-site" checked><b>יישוב, מועצה או מפעל</b></label><label><input type="radio" name="tr" value="gpu" id="tr-gpu"><b>עסק שצריך מחשבים חזקים</b></label><label><input type="radio" name="tr" value="deal" id="tr-deal"><b>משקיע או שותף</b></label></div></fieldset>
 <div class="q" data-for="site">
-<div><label class="lab" for="kw">כמה חשמל פנוי יש לכם?</label><div class="kw"><bdi id="kwv">?</bdi></div><input type="range" id="kw" min="0" max="500" step="10" value="60" aria-describedby="kwh"><p class="small" id="kwh">הזיזו את הסמן להערכה גסה, בקילוואט. לא יודעים? זה בסדר, דלגו. נבדוק יחד לפי חשבון החשמל.</p></div>
+<div><label class="lab" for="kw">כמה חשמל פנוי יש לכם?</label><div class="kw"><bdi id="kwv">?</bdi></div><input type="range" id="kw" min="0" max="500" step="10" value="60" aria-describedby="kwh"><p class="small" id="kwh">קילוואט (kW) הוא יחידת הספק: כמה חשמל החיבור יכול לספק בכל רגע. קילוואט פנוי הוא חשמל שהחיבור כבר יכול לתת, ואתם לא משתמשים בו עכשיו. הזיזו את הסמן להערכה גסה. לא יודעים? דלגו, ונבדוק יחד לפי חשבון החשמל.</p></div>
 <fieldset><legend>איפה אפשר לשים את המחשבים?</legend><div class="chips"><label><input type="radio" name="sp" value="room" id="sp-room"><b>חדר תעשייתי</b></label><label><input type="radio" name="sp" value="ground" id="sp-ground"><b>שטח למכולה</b></label><label><input type="radio" name="sp" value="none" id="sp-none"><b>עוד לא יודעים</b></label></div></fieldset>
 <fieldset><legend>יש סיבים אופטיים במקום?</legend><div class="chips"><label><input type="radio" name="fb" value="yes" id="fb-yes"><b>כן</b></label><label><input type="radio" name="fb" value="near" id="fb-near"><b>קרוב</b></label><label><input type="radio" name="fb" value="no" id="fb-no"><b>לא</b></label></div></fieldset>
 <fieldset><legend>מה עוד יש ביישוב?</legend><div class="chips"><label><input type="checkbox" id="ex-roof"><b>גג פנוי לסולארי</b></label><label><input type="checkbox" id="ex-store"><b>סוללות אגירה</b></label><label><input type="checkbox" id="ex-gas"><b>גז טבעי</b></label></div></fieldset>
@@ -250,32 +266,32 @@ details.d{border-bottom:1px solid var(--line)}.d summary{cursor:pointer;min-heig
 </div>
 <div class="res">
 <div aria-live="polite"><h3 id="rh"></h3><ul id="rl"></ul></div>
-<a class="btn lamp" id="wa" target="_blank" rel="noopener" href="https://wa.me/972508431473">שליחה ב-WhatsApp</a>
-<div class="or"><a id="ml" href="mailto:shay@alumotdc.com">שליחה במייל</a><button type="button" id="copy"></button></div>
+<a class="btn lamp" id="ml" href="mailto:shay@alumotdc.com,david@alumotdc.com">שליחה במייל לשי ודוד</a>
+<div class="or"><button type="button" id="copy"></button></div>
 <p class="err" id="err" role="alert" hidden>כתבו שם כדי שנדע למי לחזור.</p>
-<p class="small">ההודעה נפתחת אצלכם מוכנה, ורק אתם שולחים אותה. האתר לא שומר את הפרטים. זו בדיקה ראשונית בלבד, לא הצעה ולא התחייבות. <a href="#privacy">פרטיות</a></p></div>
+<p class="small">ההודעה נפתחת אצלכם מוכנה במייל, ורק אתם שולחים אותה אל <bdi>shay@alumotdc.com</bdi> ואל <bdi>david@alumotdc.com</bdi>. האתר לא שומר את הפרטים. זו בדיקה ראשונית בלבד, לא הצעה ולא התחייבות. <a href="#privacy">פרטיות</a></p></div>
 </form>
 </div></section>
 
 <section class="p en" id="energy"><div class="in"><h2>בשיתוף אלומות אנרגיה.</h2><p class="lead soft">אלומות אנרגיה מקדמת מערכות סולאריות על גגות של בתים משותפים, במודל פשוט: שוכרים את הגג, מקימים בלי עלות לדיירים וחולקים עם הבניין את ההכנסות.</p><p class="lead soft">אלומות DC לוקחת את אותו רעיון לחוות שרתים. קודם בודקים את החשמל שכבר יש, ואחר כך אם כדאי להוסיף סולארי, סוללות או גז טבעי.</p></div></section>
 
-<section class="p ask" id="ask"><div class="in"><div class="h"><h2>מה ששואלים אותנו.</h2><p class="soft">לא מצאתם תשובה? כתבו לנו, ונענה גם אם התשובה היא שעוד לא יודעים.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/972508431473">שאלה ב-WhatsApp</a></div><div>
+<section class="p ask" id="ask"><div class="in"><div class="h"><h2>מה ששואלים אותנו.</h2><p class="soft">לא מצאתם תשובה? כתבו לנו, ונענה גם אם התשובה היא שעוד לא יודעים.</p><a class="btn" href="mailto:shay@alumotdc.com,david@alumotdc.com">שאלה במייל</a></div><div>
 <details class="d" open><summary>זה עולה ליישוב כסף?</summary><p>המחשבים, ההתקנה והתפעול עלינו. אם יהיה צורך בעבודות במקום, למשל בחשמל או בסיבים, נסכם מראש ובכתב מי משלם על מה.</p></details>
-<details class="d"><summary>מה פירוש "חוות שרתים מבוזרת"?</summary><p>במקום מבנה ענק אחד, כמה חוות קטנות ביישובים שונים, שמתוכננות להתחבר ולעבוד יחד.</p></details>
+<details class="d"><summary>מה פירוש "חוות שרתים מבוזרת"?</summary><p>רשת מבוזרת היא כמה חוות קטנות במקומות שונים, במקום מרכז נתונים אחד גדול. הן מיועדות להתחבר בסיבים ולהיות מנוהלות יחד, כמו כמה מחסנים קטנים שעובדים כרשת אחת.</p></details>
 <details class="d"><summary>למה דווקא בקיבוצים ובמושבים?</summary><p>בחלק מהם כבר יש חיבור חשמל חזק, מבני תעשייה ושטח. ככה אפשר להתחיל בקטן, בלי לחכות לחיבור חשמל חדש.</p></details>
-<details class="d"><summary>מה המחשבים האלה עושים?</summary><p>הם מיועדים בעיקר לבינה מלאכותית: לענות על שאלות, לנתח מסמכים ותמונות ולאמן תוכנות. אפשר להשתמש בהם גם לגרפיקה ולמחקר. בשפה המקצועית אלה שרתי GPU.</p></details>
-<details class="d"><summary>כמה חשמל צריך?</summary><p>להתחלה אנחנו מחפשים בערך 20 עד 100 קילוואט פנויים. זה מספר לכיוון בלבד. לא בטוחים כמה יש לכם? נבדוק יחד.</p></details>
+<details class="d"><summary>מה המחשבים האלה עושים?</summary><p>שרתי AI הם מחשבים חזקים שמיועדים להריץ בינה מלאכותית. בתוכם יש מעבדים גרפיים, שנקראים GPU. בעברית פשוטה: הם מריצים מודלים, עיבוד גרפי ומחקר, לא עבודת משרד רגילה.</p></details>
+<details class="d"><summary>כמה חשמל צריך?</summary><p>קילוואט (kW) הוא מדד לכמה חשמל החיבור יכול לספק. לבדיקה ראשונה אנחנו מסתכלים על 20 עד 100 קילוואט פנויים, כלומר הספק שהחיבור כבר יכול לתת ואתם לא צורכים עכשיו. זה מספר לכיוון בלבד. לא בטוחים כמה יש לכם? נבדוק יחד.</p></details>
 <details class="d"><summary>כמה זה מכניס ליישוב?</summary><p>אין מספר אחד שנכון לכולם. זה תלוי במחשבים, בכמה לקוחות משתמשים בהם ובמחיר החשמל. לכן אנחנו לא מבטיחים סכום, ומתחילים בפיילוט שמודד את זה אצלכם.</p></details>
 <details class="d"><summary>ומה לגבי רעש?</summary><p>למחשבים ולקירור שלהם יש רעש. לכן בודקים מראש את המרחק מבתי מגורים, ומסכמים על רעש ושעות גישה לפני שמתחילים.</p></details>
 <details class="d"><summary>אילו אישורים צריך?</summary><p>זה תלוי במקום. בשלב הבדיקה מבררים מה מותר לבנות במקום, ומה נדרש לחשמל ולבטיחות אש. הפיילוט מתחיל רק אחרי שיש את האישורים הנדרשים.</p></details>
 <details class="d"><summary>אנחנו מועצה. איך זה עובד אצלנו?</summary><p>אפשר להתחיל בשיחה ובסיור, בלי התחייבות. כל התקשרות תיעשה לפי כללי המכרזים והאישורים של המועצה, בליווי הייעוץ המשפטי שלכם.</p></details>
 </div></div></section>
-<section class="info in"><details class="d" id="privacy"><summary>פרטיות</summary><p>האתר לא שומר את מה שכתבתם בבדיקת ההתאמה, ואין בו עוגיות פרסום או מעקב. כשאתם שולחים לנו הודעה ב-WhatsApp או במייל, הפרטים מגיעים לשי הרשקוביץ מאלומות DC, ומשמשים רק כדי לחזור אליכם ולבדוק התאמה. אין חובה למסור פרטים, אבל בלי דרך ליצור קשר לא נוכל לחזור.</p><p>חברת האחסון של האתר עשויה לרשום נתונים טכניים, כמו כתובת IP. לעיון בפרטים שלכם, לתיקון או למחיקה: <a href="mailto:shay@alumotdc.com"><bdi>shay@alumotdc.com</bdi></a></p></details>
-<details class="d" id="access"><summary>נגישות</summary><p>בנינו את האתר כך שאפשר לעבור בו במקלדת, להגדיל טקסט ולעצור את התנועה. הוא נבנה לפי ההנחיות של ת"י 5568 ברמה AA, ועדיין לא עבר בדיקה של מורשה נגישות.</p><p>משהו לא נגיש לכם? כתבו או התקשרו לשי הרשקוביץ, ונתקן: <a href="mailto:shay@alumotdc.com"><bdi>shay@alumotdc.com</bdi></a>, <a href="tel:+972508431473"><bdi dir="ltr">050-843-1473</bdi></a></p></details></section>
+<section class="info in"><details class="d" id="privacy"><summary>פרטיות</summary><p>האתר לא שומר את מה שכתבתם בבדיקת ההתאמה, ואין בו עוגיות פרסום או מעקב. כשאתם שולחים לנו מייל, הפרטים מגיעים לשי הרשקוביץ ולדוד בינימיני מאלומות DC, ומשמשים רק כדי לחזור אליכם ולבדוק התאמה. אין חובה למסור פרטים, אבל בלי דרך ליצור קשר לא נוכל לחזור.</p><p>חברת האחסון של האתר עשויה לרשום נתונים טכניים, כמו כתובת IP. לעיון בפרטים שלכם, לתיקון או למחיקה: <a href="mailto:shay@alumotdc.com"><bdi>shay@alumotdc.com</bdi></a> או <a href="mailto:david@alumotdc.com"><bdi>david@alumotdc.com</bdi></a></p></details>
+<details class="d" id="access"><summary>נגישות</summary><p>בנינו את האתר כך שאפשר לעבור בו במקלדת, להגדיל טקסט ולעצור את התנועה. הוא נבנה לפי ההנחיות של ת"י 5568 ברמה AA, ועדיין לא עבר בדיקה של מורשה נגישות.</p><p>משהו לא נגיש לכם? כתבו לשי הרשקוביץ או לדוד בינימיני, ונתקן: <a href="mailto:shay@alumotdc.com"><bdi>shay@alumotdc.com</bdi></a>, <a href="mailto:david@alumotdc.com"><bdi>david@alumotdc.com</bdi></a></p></details></section>
 </main>
-<footer id="contact"><div class="end"><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/tall.webp"><img src="assets/hero.webp" width="2560" height="1440" loading="lazy" alt=""></picture><div class="t"><h2>יש לכם חשמל פנוי? בואו נבדוק יחד.</h2><div class="who2"><strong>שי הרשקוביץ ודוד ביניאשוילי, מייסדים</strong><a href="mailto:shay@alumotdc.com"><bdi>shay@alumotdc.com</bdi></a><a href="tel:+972508431473"><bdi dir="ltr">+972-50-843-1473</bdi></a></div><a class="btn" target="_blank" rel="noopener" href="https://wa.me/972508431473">WhatsApp לשי</a></div></div>
+<footer id="contact"><div class="end"><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/tall.webp"><img src="assets/hero.webp" width="2560" height="1440" loading="lazy" alt=""></picture><div class="t"><h2>יש לכם חשמל פנוי? בואו נבדוק יחד.</h2><div class="who2"><strong>שי הרשקוביץ ודוד בינימיני, מייסדים</strong><a href="mailto:shay@alumotdc.com"><bdi>shay@alumotdc.com</bdi></a><a href="mailto:david@alumotdc.com"><bdi>david@alumotdc.com</bdi></a></div><a class="btn" href="mailto:shay@alumotdc.com,david@alumotdc.com">כתבו לנו במייל</a></div></div>
 <div class="fin"><div class="in"><p>אלומות DC. טכנולוגיית חוות שרתים מבוזרות. התמונות והסרטונים הם הדמיות AI.</p><div class="g"><a href="#privacy">פרטיות</a><a href="#access">נגישות</a></div></div></div></footer>
-<div class="bar" id="bar"><a class="btn" href="#check">בדיקת התאמה</a><a class="btn lamp" target="_blank" rel="noopener" href="https://wa.me/972508431473">WhatsApp</a></div>
+<div class="bar" id="bar"><a class="btn" href="#check">בדיקת התאמה</a><a class="btn lamp" href="mailto:shay@alumotdc.com,david@alumotdc.com">כתבו לנו</a></div>
 <script>
 {
 const $=i=>document.getElementById(i),R=document.documentElement;
@@ -296,14 +312,14 @@ function check(){
  const ex=['ex-roof','ex-store','ex-gas'].filter(e=>$(e).checked).map(lab);if(ex.length)li.push(T('נבחן גם: ','We would also look at: ')+ex.join(', ')+'.');
  rows=[T('חשמל פנוי: ','Spare power: ')+(kwSet?kt:none),T('מקום: ','Space: ')+(sp?lab('sp-'+sp):none),T('סיבים: ','Fibre: ')+(fb?lab('fb-'+fb):none),ex.length&&T('קיים גם: ','Also on site: ')+ex.join(', ')]}
  else if(tr==='gpu'){$('rh').textContent=T('נבדוק אילו מחשבים מתאימים לכם','We will check which computers fit your work');li=[T('נשאל מה אתם מריצים, כמה זיכרון צריך ובאילו שעות.','We will ask about your models, memory needs and running hours.'),T('נגיד לכם ביושר מה זמין היום ומה עוד בהקמה.','We will tell you plainly what is available now and what is still being built.')];rows=[T('שימוש: ','Use: ')+lab('gp-'+v('gp'))]}
- else{$('rh').textContent=T('נקבע שיחה עם שי','A call with Shay');li=[T('נציג את המודל ואת שלבי הפיילוט, ונגיד מה כבר נבדק ומה עוד לא.','We will present the model and the pilot stages, and say what has been checked and what has not.'),T('מסמכים מפורטים נשתף בהמשך, לפי העניין.','Detailed documents follow, depending on interest.')];rows=[T('סוג שותפות: ','Partnership: ')+lab('dl-'+v('dl'))]}
+ else{$('rh').textContent=T('נקבע שיחה עם שי ודוד','A conversation with Shay and David');li=[T('נציג את המודל ואת שלבי הפיילוט, ונגיד מה כבר נבדק ומה עוד לא.','We will present the model and the pilot stages, and say what has been checked and what has not.'),T('מסמכים מפורטים נשתף בהמשך, לפי העניין.','Detailed documents follow, depending on interest.')];rows=[T('סוג שותפות: ','Partnership: ')+lab('dl-'+v('dl'))]}
  $('rl').replaceChildren(...li.map(x=>Object.assign(document.createElement('li'),{textContent:x})));
  const f=(id,h,e)=>$(id).value.trim()&&T(h,e)+$(id).value.trim();
- summary=[T('שלום שי, הגעתי מהאתר של אלומות DC.','Hello Shay, I came from the Alumot DC website.'),f('nm','שם: ','Name: '),f('og','גוף: ','Organization: '),f('ph','טלפון: ','Phone: '),T('פונה בתור: ','I am a: ')+lab('tr-'+tr),...rows,f('nt','הערה: ','Note: ')].filter(Boolean).join('\n');
- $('wa').href='https://wa.me/972508431473?text='+encodeURIComponent(summary);$('ml').href='mailto:shay@alumotdc.com?subject='+encodeURIComponent(T('פנייה מהאתר: ','Website enquiry: ')+lab('tr-'+tr))+'&body='+encodeURIComponent(summary);
+ summary=[T('שלום, הגעתי מהאתר של אלומות DC.','Hello, I came from the Alumot DC website.'),f('nm','שם: ','Name: '),f('og','גוף: ','Organization: '),f('ph','טלפון: ','Phone: '),T('פונה בתור: ','I am a: ')+lab('tr-'+tr),...rows,f('nt','הערה: ','Note: ')].filter(Boolean).join('\n');
+ $('ml').href='mailto:shay@alumotdc.com,david@alumotdc.com?subject='+encodeURIComponent(T('פנייה מהאתר: ','Website enquiry: ')+lab('tr-'+tr))+'&body='+encodeURIComponent(summary);
  $('copy').textContent=T('העתקת ההודעה','Copy the message');if($('nm').value.trim()){$('err').hidden=true;$('nm').removeAttribute('aria-invalid')}}
 $('form').addEventListener('input',e=>{if(e.target.id==='kw')kwSet=true;check()});for(const t of['pointerup','keyup'])$('kw').addEventListener(t,e=>{if(t==='pointerup'||/Arrow|Home|End|Page| |Enter/.test(e.key)){kwSet=true;check()}});$('form').addEventListener('submit',e=>e.preventDefault());
-for(const i of['wa','ml'])$(i).addEventListener('click',e=>{if(!$('nm').value.trim()){e.preventDefault();$('err').hidden=false;$('nm').setAttribute('aria-invalid','true');$('nm').focus()}});
+$('ml').addEventListener('click',e=>{if(!$('nm').value.trim()){e.preventDefault();$('err').hidden=false;$('nm').setAttribute('aria-invalid','true');$('nm').focus()}});
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(summary);$('copy').textContent=T('ההודעה הועתקה','Message copied')}catch{$('copy').textContent=T('ההעתקה נחסמה בדפדפן','The browser blocked copying')}};
 document.querySelectorAll('[data-t]').forEach(a=>a.addEventListener('click',()=>{$('tr-'+a.dataset.t).checked=true;check()}));
 $('menu').addEventListener('click',e=>{if(e.target.closest('a'))$('menu').open=false});addEventListener('click',e=>{if(!$('menu').contains(e.target))$('menu').open=false});addEventListener('keydown',e=>{if(e.key==='Escape'&&$('menu').open){$('menu').open=false;$('menu').querySelector('summary').focus()}});
