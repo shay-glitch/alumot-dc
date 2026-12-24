@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>איך עובדת חוות שרתים קטנה? המדריך הפשוט | אלומות DC</title><meta name="description" content="איך כמה חוות שרתים קטנות עובדות יחד כרשת אחת, מה צריך ביישוב, איך משלבים סולארי, ומי כבר עושה את זה בעולם. הסבר פשוט, עם אנימציה.">
+<link rel="canonical" href="https://alumotdc.com/guide/"><link rel="alternate" hreflang="he" href="https://alumotdc.com/guide/"><link rel="alternate" hreflang="en" href="https://alumotdc.com/en/guide/"><link rel="alternate" hreflang="x-default" href="https://alumotdc.com/guide/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Alumot DC"><meta property="og:url" content="https://alumotdc.com/guide/"><meta property="og:title" content="איך עובדת חוות שרתים קטנה? המדריך הפשוט | אלומות DC"><meta property="og:description" content="איך כמה חוות שרתים קטנות עובדות יחד כרשת אחת, מה צריך ביישוב, איך משלבים סולארי, ומי כבר עושה את זה בעולם. הסבר פשוט, עם אנימציה."><meta property="og:image" content="https://alumotdc.com/assets/share3-he.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -2 40 40'%3E%3Crect x='-4' y='-2' width='40' height='40' rx='9' fill='%230d151c'/%3E%3Cpath d='M4 34Q15 26 15 19T5 4M16 34V2M28 34Q17 26 17 19T27 4' fill='none' stroke='%23f4a83c' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(../assets/plex-la-400.woff2) format("woff2")}
+@font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(../assets/plex-la-600.woff2) format("woff2")}
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(../assets/plex-he-400.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(../assets/plex-he-600.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+:root{--ink:#0d151c;--soft:#55606a;--line:#d5dbe0;--mist:#eef2f5;--lamp:#f4a83c;--night:#08111a;--g:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 clamp(18px,1.3vw,20px)/1.65 Plex,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}a{color:inherit}h1,h2,h3,dt{font-weight:600;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,100px);line-height:1.05;letter-spacing:-.025em;max-width:13ch}
+h2{font-size:clamp(34px,4.4vw,68px);line-height:1.1;letter-spacing:-.022em;margin-bottom:clamp(24px,3vw,44px)}
+h3{font-size:clamp(23px,2vw,30px);line-height:1.25}
+.in{max-width:1240px;margin-inline:auto;padding-inline:var(--g)}
+.lead{font-size:clamp(20px,1.75vw,27px);line-height:1.5;max-width:34em;color:var(--soft)}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;inset-inline-start:16px;top:-80px;z-index:30;background:var(--ink);color:#fff;padding:12px 18px;border-radius:8px}.skip:focus{top:12px}
+header{position:sticky;top:0;z-index:20;background:#ffffffe0;backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6)}
+header nav{display:flex;align-items:center;gap:24px;height:64px}header a{text-decoration:none;font-size:16px;min-height:44px;display:flex;align-items:center}
+.logo{gap:10px;font-weight:600;font-size:20px!important;margin-inline-end:auto}.logo svg{width:23px;height:27px}
+.top{padding-block:clamp(56px,8vw,120px)}.top .lead{margin-top:24px}
+.toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-top:clamp(36px,5vw,72px)}
+.toc a{border-top:1px solid var(--line);padding:16px 0;text-decoration:none;font-weight:600;min-height:44px}.toc a:hover{border-color:var(--ink)}
+section{padding-block:clamp(72px,9vw,140px)}.mist{background:var(--mist)}
+.tx p{max-width:36em}.tx p+p{margin-top:1em}
+.dark{background:var(--night);color:#fff}
+.dark figure{margin-block:clamp(36px,4vw,64px)}canvas{display:block;width:100%;height:clamp(380px,46vw,560px)}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.ctl button{min-height:50px;padding:0 24px;border:0;border-radius:25px;background:#ffffff1f;color:#fff;font:600 17px Plex,Arial,sans-serif;cursor:pointer}
+.ctl button:hover{background:#ffffff38}.ctl button[aria-pressed=true]{background:var(--lamp);color:var(--ink)}
+#st{margin-top:18px;min-height:3.3em}figcaption{color:var(--soft);font-size:16px;margin-top:8px}.dark figcaption{color:#aebac4}
+.two{display:grid;grid-template-columns:5fr 7fr;gap:20px 56px;border-top:1px solid #ffffff33;padding-top:32px}
+.film video{display:block;width:100%;max-height:86vh;object-fit:cover;background:var(--night)}.film figcaption{padding-block:12px}
+dl>div{display:grid;grid-template-columns:5fr 7fr;gap:6px 56px;padding-block:22px;border-top:1px solid var(--line)}.mist dl>div,.mist .co li{border-color:#c3cdd5}
+dt{font-size:clamp(21px,1.8vw,27px);line-height:1.3}dd{color:var(--soft);max-width:36em}
+.co{margin-top:clamp(32px,4vw,56px)}.co li{display:grid;grid-template-columns:4fr 3fr 6fr auto;gap:6px 32px;align-items:baseline;padding-block:22px;border-top:1px solid var(--line)}
+.co span,.co p{color:var(--soft)}.co a{font-weight:600;text-underline-offset:6px;text-decoration-color:var(--lamp);text-decoration-thickness:2px;padding-block:8px}
+footer{background:var(--night);color:#fff;padding-block:clamp(72px,9vw,130px);text-align:center}footer p{margin-top:36px;color:#aebac4;font-size:16px}
+.act{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:27px;background:#ffffff1f;color:#fff;font-weight:600;font-size:17px;text-decoration:none}.btn.lamp{background:var(--lamp);color:var(--ink)}
+@media(max-width:860px){.toc,.two,dl>div,.co li{grid-template-columns:minmax(0,1fr)}canvas{height:560px}header nav{gap:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header><nav class="in"><a class="logo" href="../"><svg viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 34Q15 26 15 19T5 4M16 34V2M28 34Q17 26 17 19T27 4"/></svg>אלומות DC</a><a href="../">לאתר</a><a href="../en/guide/" lang="en" hreflang="en">English</a></nav></header>
+<main id="main">
+<div class="in top"><h1>חוות שרתים קטנה, במילים פשוטות.</h1><p class="lead">כמה חוות קטנות עובדות יחד כמו אחת גדולה? מה צריך ביישוב? ומי כבר עושה את זה בעולם? חמש דקות קריאה.</p><nav class="toc" aria-label="המדריך"><a href="#one">איך חוות רבות עובדות יחד</a><a href="#why">למה קטן, ולמה הרבה</a><a href="#need">מה צריך ביישוב</a><a href="#sun">סולארי וסוללות</a><a href="#world">מי עושה את זה בעולם</a><a href="#words">מילון קצר</a></nav></div>
+<section id="one" class="dark"><div class="in"><div class="tx"><h2>הרבה חוות, מערכת אחת</h2><p>כשמישהו שולח שאלה למודל בינה מלאכותית, צריך מחשב חזק שיענה. לכל בקשה כזאת קוראים משימה. ברשת של חוות קטנות, תוכנה אחת מקבלת את כל המשימות ומחליטה לאן לשלוח כל אחת.</p><p>היא בודקת שלושה דברים: איפה יש מחשב פנוי, איפה יש חשמל זמין, ומה קרוב מספיק כדי לענות מהר. נסו בעצמכם: העבירו מיום ללילה, או כבו חווה אחת.</p></div>
+<figure><canvas id="sim" role="img" aria-label="הדמיה: משימות מגיעות לתוכנת הניתוב ונשלחות לחמש חוות"></canvas><div class="ctl"><button id="dn" type="button" aria-pressed="false"></button><button id="of" type="button" aria-pressed="false"></button><button id="pl" type="button"></button></div><p id="st" aria-live="polite"></p><figcaption>המחשה בלבד, לא נתונים מרשת פעילה.</figcaption></figure>
+<div class="tx two"><h3>מה מתאים לרשת כזאת, ומה פחות</h3><div><p>מתאים: משימות קצרות ונפרדות, כמו תשובה לשאלה, תמלול, תרגום או עיבוד תמונה. כל משימה רצה כולה בחווה אחת.</p><p>פחות מתאים: אימון של מודל ענק. שם אלפי מחשבים צריכים לדבר זה עם זה כל הזמן, ולכן עדיף שיהיו באותו מקום.</p></div></div></div></section>
+<figure class="film"><video muted loop playsinline controls preload="none" poster="../assets/inside.webp" src="../assets/inside.mp4"></video><figcaption class="in">כך יכולה להיראות חווה מבפנים. הדמיית AI.</figcaption></figure>
+<section id="why" class="in"><h2>למה קטן, ולמה הרבה</h2><dl><div><dt>מתחילים מהר יותר</dt><dd>חדר או מכולה דורשים פחות מקום וחשמל ממרכז ענק. לכן קל יותר למצוא מקום מתאים.</dd></div><div><dt>תקלה לא עוצרת הכול</dt><dd>כשחווה אחת בטיפול, משימות חדשות נשלחות לאחרות.</dd></div><div><dt>קונים ומנהלים ביחד</dt><dd>אותו ציוד, אותה תוכנה וצוות אחד לכל האתרים. ככל שיש יותר חוות, העלות הקבועה מתחלקת ביניהן.</dd></div><div><dt>יש גם מחיר</dt><dd>כמה אתרים פירושם יותר נסיעות, יותר קווי תקשורת ויותר אבטחה. לכן בונים את כולם אותו דבר ומנהלים מרחוק.</dd></div></dl></section>
+<section id="need" class="mist"><div class="in"><h2>מה צריך ביישוב</h2><dl><div><dt>חשמל פנוי</dt><dd>ביום ובלילה. חשמלאי מוסמך בודק כמה באמת פנוי, גם בשעות העומס.</dd></div><div><dt>מקום יבש ונגיש</dt><dd>חדר תעשייתי, או משטח ישר למכולה, עם גישה לרכב שירות.</dd></div><div><dt>אינטרנט בסיבים</dt><dd>במקום או קרוב אליו. רצוי גם קו גיבוי.</dd></div><div><dt>קירור</dt><dd>המחשבים מתחממים. מתכננים את הקירור לקיץ הישראלי ובודקים את הרעש מול הבתים הקרובים.</dd></div><div><dt>אישורים וביטוח</dt><dd>בודקים את ייעוד הקרקע, רישוי, כיבוי אש וביטוח לפני שמביאים ציוד.</dd></div></dl></div></section>
+<section id="sun" class="in tx"><h2>סולארי וסוללות: מה הם נותנים, ומה לא</h2><p>מחשבים עובדים 24 שעות. השמש לא. לכן גג סולארי מספק חלק מהחשמל, ואת השאר נותנים הרשת או סוללות.</p><p>החיבור הזה הגיוני כשיש ביישוב חשמל סולארי שלא מנוצל בצהריים. התוכנה יכולה להעביר לשם יותר משימות בשעות השמש, ופחות בלילה. האם זה משתלם? תלוי בגודל הגג, במחיר החשמל ובחיבור הקיים, ובודקים את זה בכל מקום לגופו.</p></section>
+<section id="world" class="mist"><div class="in"><h2>מי כבר עושה את זה בעולם</h2><p class="lead">אנחנו לא היחידים שחושבים קטן. אלה חברות אחרות, בלי קשר לאלומות DC, וכך הן מתארות את עצמן:</p><ul class="co"><li><h3><bdi>Greensparc</bdi></h3><span>אלסקה</span><p>הציבה מרכז מחשוב קטן ליד תחנת כוח על מים, בשיתוף קואופרטיב החשמל המקומי.</p><a href="https://www.globenewswire.com/en/news-release/2024/04/16/2863689/0/en/Greensparc-Brings-First-Reliable-and-Powerful-Computing-Infrastructure-to-Rural-Alaska-and-Underserved-Communities.html" rel="noopener" target="_blank">למקור</a></li><li><h3><bdi>Rune</bdi></h3><span>ארצות הברית</span><p>יחידות מחשוב שמתחברות ישר לשדה סולארי ומשתמשות בחשמל שהיה הולך לאיבוד.</p><a href="https://spectrum.ieee.org/data-center-excess-solar" rel="noopener" target="_blank">למקור</a></li><li><h3><bdi>Nodiac</bdi></h3><span>ארצות הברית וקנדה</span><p>מרכזי נתונים במכולות, ליד מתקני חשמל שכבר קיימים.</p><a href="https://www.datacenterdynamics.com/en/news/nodiac-partners-with-powerbank-to-colocate-modular-data-centers-with-solar-and-bess-across-north-america/" rel="noopener" target="_blank">למקור</a></li><li><h3><bdi>Greenference</bdi></h3><span>אירופה</span><p>מתכננת מכולות מחשוב שעובדות על שמש וסוללות, עם תוכנה שמחלקת משימות בין האתרים.</p><a href="https://greenference.com/" rel="noopener" target="_blank">למקור</a></li><li><h3><bdi>NTT Docomo Business</bdi></h3><span>יפן</span><p>הפעילה בניסוי שמונה מרכזי נתונים, מצפון יפן ועד דרומה, כמערכת אחת.</p><a href="https://www.cncf.io/case-studies/ntt-docomo-business/" rel="noopener" target="_blank">למקור</a></li></ul></div></section>
+<section id="words" class="in"><h2>מילון קצר</h2><dl><div><dt>GPU</dt><dd>מעבד שעושה הרבה חישובים במקביל. זה הלב של מחשבי בינה מלאכותית.</dd></div><div><dt>אינפרנס (inference)</dt><dd>הרגע שבו מודל מוכן עונה על שאלה. זו המשימה שהכי מתאימה לחוות קטנות.</dd></div><div><dt>אימון</dt><dd>השלב שבו בונים את המודל עצמו. דורש הרבה מאוד מחשבים צמודים.</dd></div><div><dt>השהיה (latency)</dt><dd>הזמן מרגע השאלה ועד תחילת התשובה.</dd></div><div><dt>קילוואט</dt><dd>מידה להספק חשמלי. קומקום ביתי צורך בערך 2 קילוואט כשהוא פועל.</dd></div><div><dt>ניתוב</dt><dd>ההחלטה לאיזו חווה לשלוח כל משימה.</dd></div></dl></section>
+</main>
+<footer><div class="in"><h2>יש לכם מקום וחשמל? בואו נבדוק.</h2><div class="act"><a class="btn lamp" href="../#check">לבדיקת התאמה</a><a class="btn" href="mailto:shay@alumotdc.com,david@alumotdc.com">כתבו לנו במייל</a></div><p>עודכן בדצמבר 2026. המידע כללי, ולא מחליף בדיקה של בעלי מקצוע.</p></div></footer>
+<script>const T={"aria": "הדמיה: משימות מגיעות לתוכנת הניתוב ונשלחות לחמש חוות", "src": "לקוחות", "hub": "תוכנת ניתוב", "farm": "חווה", "day": "יום", "night": "לילה", "off": "כבו חווה", "on": "הדליקו שוב", "st": "{n} מתוך 5 חוות פעילות. {d}", "sd": "ביום, רוב המשימות הולכות לחוות עם סולארי.", "sn": "בלילה, המשימות מתחלקות בין כולן.", "cap": "המחשה בלבד, לא נתונים מרשת פעילה.", "pause": "עצירה", "play": "המשך"},RTL=true;
+/* Jobs travel from customers to the routing software, then to a farm that is free. */
+{const $=i=>document.getElementById(i),c=$('sim'),x=c.getContext('2d'),solar=[1,0,1,0,1];
+let W,H,night=false,off=false,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,jobs=[],last=0,next=0,see=true,glow=[0,0,0,0,0],load=[0,0,0,0,0];
+const tall=()=>W<640;
+const pt=(u,v)=>tall()?[v*W,u*H]:[(RTL?1-u:u)*W,v*H];
+const src=()=>pt(.09,.5),hub=()=>pt(tall()?.36:.42,.5),farm=i=>tall()?[W*(.12+.19*i),H*(i%2?.88:.7)]:pt(.86,.12+.19*i);
+function size(){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);draw()}
+function pick(){let b=-1,s=1e9;for(let i=0;i<5;i++){if(off&&i===1)continue;const k=load[i]+(night?0:solar[i]?0:2.6)+Math.random()*.9;if(k<s){s=k;b=i}}return b}
+const curve=(a,b,t)=>{const h=!tall(),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],p=h?[m[0],a[1]]:[a[0],m[1]],q=h?[m[0],b[1]]:[b[0],m[1]],k=1-t;return[0,1].map(i=>k*k*k*a[i]+3*k*k*t*p[i]+3*k*t*t*q[i]+t*t*t*b[i])};
+function line(a,b,col){x.beginPath();for(let t=0;t<=1.001;t+=.04){const p=curve(a,b,Math.min(t,1));t?x.lineTo(...p):x.moveTo(...p)}x.strokeStyle=col;x.lineWidth=1.5;x.stroke()}
+function lab(t,X,Y,col='#fff',w=600,s=16){x.font=w+' '+s+'px Plex,Arial,sans-serif';x.textAlign='center';x.fillStyle=col;x.direction=RTL?'rtl':'ltr';x.fillText(t,X,Y)}
+function box(X,Y,w,h,r,f,st){x.beginPath();x.roundRect(X-w/2,Y-h/2,w,h,r);if(f){x.fillStyle=f;x.fill()}if(st){x.strokeStyle=st;x.lineWidth=1.5;x.stroke()}}
+function draw(){x.clearRect(0,0,W,H);const s=src(),h=hub();line(s,h,'#ffffff40');
+for(let i=0;i<5;i++)line(h,farm(i),off&&i===1?'#ffffff14':'#ffffff33');
+for(const j of jobs){const p=j.leg?curve(h,farm(j.f),j.t):curve(s,h,j.t);x.beginPath();x.arc(p[0],p[1],5,0,7);x.fillStyle='#f4a83c';x.fill();x.beginPath();x.arc(p[0],p[1],11,0,7);x.fillStyle='#f4a83c33';x.fill()}
+box(s[0],s[1],W<640?120:112,46,23,'#1b2833');lab(T.src,s[0],s[1]+6);box(h[0],h[1],168,58,29,'#fff');lab(T.hub,h[0],h[1]+6,'#0d151c');
+const w=tall()?W*.165:112,k=tall()?34:42;for(let i=0;i<5;i++){const[a,b]=farm(i),dead=off&&i===1;x.globalAlpha=dead?.35:1;box(a,b,w,k,6,'#2c3a46','#ffffff40');
+for(let n=0;n<6;n++){x.fillStyle=dead?'#ffffff22':`rgba(244,168,60,${Math.min(1,.3+glow[i])})`;x.fillRect(a-w*.3+n*w*.12-1.5,b-k*.26,3,k*.52)}
+if(solar[i]){x.save();x.translate(a,b-k/2-7);x.transform(1,0,-.35,1,0,0);x.fillStyle=night?'#22384f':'#5b93cf';x.fillRect(-w*.42,-3,w*.84,6);x.restore()}
+if(tall())lab(String(i+1),a,b+k/2+20,'#c9d3db',600,15);else lab(T.farm+' '+(i+1),a,b+k/2+20,'#c9d3db',400,14);x.globalAlpha=1}
+const o=tall()?[W-26,28]:pt(.42,.12);x.beginPath();x.arc(o[0],o[1],15,0,7);x.fillStyle=night?'#cfd8e0':'#f4a83c';x.fill();if(night){x.beginPath();x.arc(o[0]+7,o[1]-4,13,0,7);x.fillStyle='#08111a';x.fill()}}
+function step(n){const d=Math.min(.05,(n-last)/1000);last=n;if(run&&see){next-=d;if(next<0){jobs.push({leg:0,t:0});next=.34}
+for(const j of jobs){j.t+=d*(j.leg?.62:.85);if(j.t>=1){if(!j.leg){j.leg=1;j.t=0;j.f=pick();load[j.f]++}else{j.done=1;glow[j.f]=.8;load[j.f]--}}}
+jobs=jobs.filter(j=>!j.done);glow=glow.map(g=>Math.max(0,g-d));draw()}requestAnimationFrame(step)}
+function say(){$('dn').textContent=night?T.day:T.night;$('dn').setAttribute('aria-pressed',night);$('of').textContent=off?T.on:T.off;$('of').setAttribute('aria-pressed',off);$('pl').textContent=run?T.pause:T.play;$('st').textContent=T.st.replace('{n}',off?4:5).replace('{d}',night?T.sn:T.sd)}
+$('dn').onclick=()=>{night=!night;say();draw()};$('pl').onclick=()=>{run=!run;say()};
+$('of').onclick=()=>{off=!off;if(off){for(const j of jobs)if(j.leg&&j.f===1){j.leg=1;load[1]--;j.f=pick();load[j.f]++;j.t=0}}say();draw()};
+new IntersectionObserver(e=>see=e[0].isIntersecting).observe(c);addEventListener('resize',size);
+if(!run)for(let i=0;i<5;i++)jobs.push({leg:1,t:.3+.12*i,f:i});
+size();say();document.fonts&&document.fonts.ready.then(draw);requestAnimationFrame(n=>{last=n;step(n)});
+const v=document.querySelector('video');new IntersectionObserver(e=>{if(e[0].isIntersecting&&run)v.play().catch(()=>{});else v.pause()},{threshold:.4}).observe(v)}
+</script>
+</body>
+</html>

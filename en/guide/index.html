@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How does a small server farm work? A plain guide | Alumot DC</title><meta name="description" content="How several small server farms work together as one network, what a community needs, how solar fits in, and who already does it. A plain explanation with an animation.">
+<link rel="canonical" href="https://alumotdc.com/en/guide/"><link rel="alternate" hreflang="he" href="https://alumotdc.com/guide/"><link rel="alternate" hreflang="en" href="https://alumotdc.com/en/guide/"><link rel="alternate" hreflang="x-default" href="https://alumotdc.com/guide/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Alumot DC"><meta property="og:url" content="https://alumotdc.com/en/guide/"><meta property="og:title" content="How does a small server farm work? A plain guide | Alumot DC"><meta property="og:description" content="How several small server farms work together as one network, what a community needs, how solar fits in, and who already does it. A plain explanation with an animation."><meta property="og:image" content="https://alumotdc.com/assets/share3-en.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -2 40 40'%3E%3Crect x='-4' y='-2' width='40' height='40' rx='9' fill='%230d151c'/%3E%3Cpath d='M4 34Q15 26 15 19T5 4M16 34V2M28 34Q17 26 17 19T27 4' fill='none' stroke='%23f4a83c' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(../../assets/plex-la-400.woff2) format("woff2")}
+@font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(../../assets/plex-la-600.woff2) format("woff2")}
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(../../assets/plex-he-400.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(../../assets/plex-he-600.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+:root{--ink:#0d151c;--soft:#55606a;--line:#d5dbe0;--mist:#eef2f5;--lamp:#f4a83c;--night:#08111a;--g:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 clamp(18px,1.3vw,20px)/1.65 Plex,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}a{color:inherit}h1,h2,h3,dt{font-weight:600;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,100px);line-height:1.05;letter-spacing:-.025em;max-width:13ch}
+h2{font-size:clamp(34px,4.4vw,68px);line-height:1.1;letter-spacing:-.022em;margin-bottom:clamp(24px,3vw,44px)}
+h3{font-size:clamp(23px,2vw,30px);line-height:1.25}
+.in{max-width:1240px;margin-inline:auto;padding-inline:var(--g)}
+.lead{font-size:clamp(20px,1.75vw,27px);line-height:1.5;max-width:34em;color:var(--soft)}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;inset-inline-start:16px;top:-80px;z-index:30;background:var(--ink);color:#fff;padding:12px 18px;border-radius:8px}.skip:focus{top:12px}
+header{position:sticky;top:0;z-index:20;background:#ffffffe0;backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6)}
+header nav{display:flex;align-items:center;gap:24px;height:64px}header a{text-decoration:none;font-size:16px;min-height:44px;display:flex;align-items:center}
+.logo{gap:10px;font-weight:600;font-size:20px!important;margin-inline-end:auto}.logo svg{width:23px;height:27px}
+.top{padding-block:clamp(56px,8vw,120px)}.top .lead{margin-top:24px}
+.toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-top:clamp(36px,5vw,72px)}
+.toc a{border-top:1px solid var(--line);padding:16px 0;text-decoration:none;font-weight:600;min-height:44px}.toc a:hover{border-color:var(--ink)}
+section{padding-block:clamp(72px,9vw,140px)}.mist{background:var(--mist)}
+.tx p{max-width:36em}.tx p+p{margin-top:1em}
+.dark{background:var(--night);color:#fff}
+.dark figure{margin-block:clamp(36px,4vw,64px)}canvas{display:block;width:100%;height:clamp(380px,46vw,560px)}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.ctl button{min-height:50px;padding:0 24px;border:0;border-radius:25px;background:#ffffff1f;color:#fff;font:600 17px Plex,Arial,sans-serif;cursor:pointer}
+.ctl button:hover{background:#ffffff38}.ctl button[aria-pressed=true]{background:var(--lamp);color:var(--ink)}
+#st{margin-top:18px;min-height:3.3em}figcaption{color:var(--soft);font-size:16px;margin-top:8px}.dark figcaption{color:#aebac4}
+.two{display:grid;grid-template-columns:5fr 7fr;gap:20px 56px;border-top:1px solid #ffffff33;padding-top:32px}
+.film video{display:block;width:100%;max-height:86vh;object-fit:cover;background:var(--night)}.film figcaption{padding-block:12px}
+dl>div{display:grid;grid-template-columns:5fr 7fr;gap:6px 56px;padding-block:22px;border-top:1px solid var(--line)}.mist dl>div,.mist .co li{border-color:#c3cdd5}
+dt{font-size:clamp(21px,1.8vw,27px);line-height:1.3}dd{color:var(--soft);max-width:36em}
+.co{margin-top:clamp(32px,4vw,56px)}.co li{display:grid;grid-template-columns:4fr 3fr 6fr auto;gap:6px 32px;align-items:baseline;padding-block:22px;border-top:1px solid var(--line)}
+.co span,.co p{color:var(--soft)}.co a{font-weight:600;text-underline-offset:6px;text-decoration-color:var(--lamp);text-decoration-thickness:2px;padding-block:8px}
+footer{background:var(--night);color:#fff;padding-block:clamp(72px,9vw,130px);text-align:center}footer p{margin-top:36px;color:#aebac4;font-size:16px}
+.act{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:27px;background:#ffffff1f;color:#fff;font-weight:600;font-size:17px;text-decoration:none}.btn.lamp{background:var(--lamp);color:var(--ink)}
+@media(max-width:860px){.toc,.two,dl>div,.co li{grid-template-columns:minmax(0,1fr)}canvas{height:560px}header nav{gap:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="in"><a class="logo" href="../"><svg viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 34Q15 26 15 19T5 4M16 34V2M28 34Q17 26 17 19T27 4"/></svg>Alumot DC</a><a href="../">Main site</a><a href="../../guide/" lang="he" hreflang="he">עברית</a></nav></header>
+<main id="main">
+<div class="in top"><h1>Small server farms, in plain words.</h1><p class="lead">How do several small farms work like one big one? What does a community need? And who already does this? A five-minute read.</p><nav class="toc" aria-label="Guide"><a href="#one">How many farms work together</a><a href="#why">Why small, and why many</a><a href="#need">What a community needs</a><a href="#sun">Solar and batteries</a><a href="#world">Who does this elsewhere</a><a href="#words">Short glossary</a></nav></div>
+<section id="one" class="dark"><div class="in"><div class="tx"><h2>Many farms, one system</h2><p>When someone sends a question to an AI model, a powerful computer has to answer it. Each request is called a job. In a network of small farms, one piece of software receives every job and decides where to send it.</p><p>It checks three things: where a computer is free, where power is available, and what is close enough to answer quickly. Try it: switch from day to night, or turn one farm off.</p></div>
+<figure><canvas id="sim" role="img" aria-label="Illustration: jobs reach the routing software and are sent to five farms"></canvas><div class="ctl"><button id="dn" type="button" aria-pressed="false"></button><button id="of" type="button" aria-pressed="false"></button><button id="pl" type="button"></button></div><p id="st" aria-live="polite"></p><figcaption>An illustration, not data from a live network.</figcaption></figure>
+<div class="tx two"><h3>What suits such a network, and what does not</h3><div><p>Good fit: short, separate jobs such as answering a question, transcription, translation or image processing. Each job runs entirely inside one farm.</p><p>Poor fit: training a very large model. There, thousands of computers must talk to each other all the time, so they are better off in one place.</p></div></div></div></section>
+<figure class="film"><video muted loop playsinline controls preload="none" poster="../../assets/inside.webp" src="../../assets/inside.mp4"></video><figcaption class="in">How a farm could look inside. AI visualization.</figcaption></figure>
+<section id="why" class="in"><h2>Why small, and why many</h2><dl><div><dt>A quicker start</dt><dd>A room or a container needs less space and power than a giant site, so suitable places are easier to find.</dd></div><div><dt>One fault does not stop everything</dt><dd>When one farm is being serviced, new jobs go to the others.</dd></div><div><dt>Bought and run together</dt><dd>The same equipment, the same software and one team for every site. The more farms there are, the more ways the fixed cost is shared.</dd></div><div><dt>There is a price too</dt><dd>Many sites mean more driving, more network lines and more security. That is why they are all built the same way and managed remotely.</dd></div></dl></section>
+<section id="need" class="mist"><div class="in"><h2>What a community needs</h2><dl><div><dt>Spare power</dt><dd>By day and by night. A licensed electrician checks how much is really free, including at peak hours.</dd></div><div><dt>A dry place with access</dt><dd>An industrial room, or level ground for a container, with access for a service vehicle.</dd></div><div><dt>Fibre internet</dt><dd>On site or close by. A backup line is a good idea.</dd></div><div><dt>Cooling</dt><dd>The computers get hot. Cooling is planned for an Israeli summer, and noise is checked against the nearest homes.</dd></div><div><dt>Permits and insurance</dt><dd>Land use, licensing, fire safety and insurance are checked before any equipment arrives.</dd></div></dl></div></section>
+<section id="sun" class="in tx"><h2>Solar and batteries: what they give, and what they do not</h2><p>Computers work 24 hours a day. The sun does not. A solar roof therefore supplies part of the power, and the grid or batteries supply the rest.</p><p>It makes sense when a community has solar power going unused at midday. The software can send more jobs there in sunny hours and fewer at night. Does it pay? That depends on the roof, the price of power and the existing connection, so each place is checked on its own.</p></section>
+<section id="world" class="mist"><div class="in"><h2>Who already does this elsewhere</h2><p class="lead">We are not the only ones thinking small. These are other companies, with no connection to Alumot DC, and this is how they describe their work:</p><ul class="co"><li><h3><bdi>Greensparc</bdi></h3><span>Alaska</span><p>Placed a small computing site beside a hydro power plant, together with the local electric cooperative.</p><a href="https://www.globenewswire.com/en/news-release/2024/04/16/2863689/0/en/Greensparc-Brings-First-Reliable-and-Powerful-Computing-Infrastructure-to-Rural-Alaska-and-Underserved-Communities.html" rel="noopener" target="_blank">Source</a></li><li><h3><bdi>Rune</bdi></h3><span>United States</span><p>Computing units that plug straight into a solar farm and use power that would have been lost.</p><a href="https://spectrum.ieee.org/data-center-excess-solar" rel="noopener" target="_blank">Source</a></li><li><h3><bdi>Nodiac</bdi></h3><span>United States and Canada</span><p>Data centers in containers, next to power facilities that already exist.</p><a href="https://www.datacenterdynamics.com/en/news/nodiac-partners-with-powerbank-to-colocate-modular-data-centers-with-solar-and-bess-across-north-america/" rel="noopener" target="_blank">Source</a></li><li><h3><bdi>Greenference</bdi></h3><span>Europe</span><p>Planning computing containers that run on sun and batteries, with software that shares jobs between sites.</p><a href="https://greenference.com/" rel="noopener" target="_blank">Source</a></li><li><h3><bdi>NTT Docomo Business</bdi></h3><span>Japan</span><p>Ran eight data centers, from the north of Japan to the south, as one system in a trial.</p><a href="https://www.cncf.io/case-studies/ntt-docomo-business/" rel="noopener" target="_blank">Source</a></li></ul></div></section>
+<section id="words" class="in"><h2>Short glossary</h2><dl><div><dt>GPU</dt><dd>A processor that does many calculations at once. It is the heart of an AI computer.</dd></div><div><dt>Inference</dt><dd>The moment a finished model answers a question. This is the job that suits small farms best.</dd></div><div><dt>Training</dt><dd>The stage where the model itself is built. It needs a great many computers side by side.</dd></div><div><dt>Latency</dt><dd>The time from the question to the start of the answer.</dd></div><div><dt>Kilowatt</dt><dd>A measure of electric power. A home kettle draws about 2 kilowatts while it is on.</dd></div><div><dt>Routing</dt><dd>Deciding which farm each job goes to.</dd></div></dl></section>
+</main>
+<footer><div class="in"><h2>Have space and power? Let's check.</h2><div class="act"><a class="btn lamp" href="../#check">Check your fit</a><a class="btn" href="mailto:shay@alumotdc.com,david@alumotdc.com">Email us</a></div><p>Updated December 2026. General information, not a substitute for a professional check.</p></div></footer>
+<script>const T={"aria": "Illustration: jobs reach the routing software and are sent to five farms", "src": "Customers", "hub": "Routing software", "farm": "Farm", "day": "Day", "night": "Night", "off": "Turn a farm off", "on": "Turn it back on", "st": "{n} of 5 farms running. {d}", "sd": "By day, most jobs go to the farms with solar.", "sn": "At night, jobs are shared between all of them.", "cap": "An illustration, not data from a live network.", "pause": "Pause", "play": "Play"},RTL=false;
+/* Jobs travel from customers to the routing software, then to a farm that is free. */
+{const $=i=>document.getElementById(i),c=$('sim'),x=c.getContext('2d'),solar=[1,0,1,0,1];
+let W,H,night=false,off=false,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,jobs=[],last=0,next=0,see=true,glow=[0,0,0,0,0],load=[0,0,0,0,0];
+const tall=()=>W<640;
+const pt=(u,v)=>tall()?[v*W,u*H]:[(RTL?1-u:u)*W,v*H];
+const src=()=>pt(.09,.5),hub=()=>pt(tall()?.36:.42,.5),farm=i=>tall()?[W*(.12+.19*i),H*(i%2?.88:.7)]:pt(.86,.12+.19*i);
+function size(){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);draw()}
+function pick(){let b=-1,s=1e9;for(let i=0;i<5;i++){if(off&&i===1)continue;const k=load[i]+(night?0:solar[i]?0:2.6)+Math.random()*.9;if(k<s){s=k;b=i}}return b}
+const curve=(a,b,t)=>{const h=!tall(),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],p=h?[m[0],a[1]]:[a[0],m[1]],q=h?[m[0],b[1]]:[b[0],m[1]],k=1-t;return[0,1].map(i=>k*k*k*a[i]+3*k*k*t*p[i]+3*k*t*t*q[i]+t*t*t*b[i])};
+function line(a,b,col){x.beginPath();for(let t=0;t<=1.001;t+=.04){const p=curve(a,b,Math.min(t,1));t?x.lineTo(...p):x.moveTo(...p)}x.strokeStyle=col;x.lineWidth=1.5;x.stroke()}
+function lab(t,X,Y,col='#fff',w=600,s=16){x.font=w+' '+s+'px Plex,Arial,sans-serif';x.textAlign='center';x.fillStyle=col;x.direction=RTL?'rtl':'ltr';x.fillText(t,X,Y)}
+function box(X,Y,w,h,r,f,st){x.beginPath();x.roundRect(X-w/2,Y-h/2,w,h,r);if(f){x.fillStyle=f;x.fill()}if(st){x.strokeStyle=st;x.lineWidth=1.5;x.stroke()}}
+function draw(){x.clearRect(0,0,W,H);const s=src(),h=hub();line(s,h,'#ffffff40');
+for(let i=0;i<5;i++)line(h,farm(i),off&&i===1?'#ffffff14':'#ffffff33');
+for(const j of jobs){const p=j.leg?curve(h,farm(j.f),j.t):curve(s,h,j.t);x.beginPath();x.arc(p[0],p[1],5,0,7);x.fillStyle='#f4a83c';x.fill();x.beginPath();x.arc(p[0],p[1],11,0,7);x.fillStyle='#f4a83c33';x.fill()}
+box(s[0],s[1],W<640?120:112,46,23,'#1b2833');lab(T.src,s[0],s[1]+6);box(h[0],h[1],168,58,29,'#fff');lab(T.hub,h[0],h[1]+6,'#0d151c');
+const w=tall()?W*.165:112,k=tall()?34:42;for(let i=0;i<5;i++){const[a,b]=farm(i),dead=off&&i===1;x.globalAlpha=dead?.35:1;box(a,b,w,k,6,'#2c3a46','#ffffff40');
+for(let n=0;n<6;n++){x.fillStyle=dead?'#ffffff22':`rgba(244,168,60,${Math.min(1,.3+glow[i])})`;x.fillRect(a-w*.3+n*w*.12-1.5,b-k*.26,3,k*.52)}
+if(solar[i]){x.save();x.translate(a,b-k/2-7);x.transform(1,0,-.35,1,0,0);x.fillStyle=night?'#22384f':'#5b93cf';x.fillRect(-w*.42,-3,w*.84,6);x.restore()}
+if(tall())lab(String(i+1),a,b+k/2+20,'#c9d3db',600,15);else lab(T.farm+' '+(i+1),a,b+k/2+20,'#c9d3db',400,14);x.globalAlpha=1}
+const o=tall()?[W-26,28]:pt(.42,.12);x.beginPath();x.arc(o[0],o[1],15,0,7);x.fillStyle=night?'#cfd8e0':'#f4a83c';x.fill();if(night){x.beginPath();x.arc(o[0]+7,o[1]-4,13,0,7);x.fillStyle='#08111a';x.fill()}}
+function step(n){const d=Math.min(.05,(n-last)/1000);last=n;if(run&&see){next-=d;if(next<0){jobs.push({leg:0,t:0});next=.34}
+for(const j of jobs){j.t+=d*(j.leg?.62:.85);if(j.t>=1){if(!j.leg){j.leg=1;j.t=0;j.f=pick();load[j.f]++}else{j.done=1;glow[j.f]=.8;load[j.f]--}}}
+jobs=jobs.filter(j=>!j.done);glow=glow.map(g=>Math.max(0,g-d));draw()}requestAnimationFrame(step)}
+function say(){$('dn').textContent=night?T.day:T.night;$('dn').setAttribute('aria-pressed',night);$('of').textContent=off?T.on:T.off;$('of').setAttribute('aria-pressed',off);$('pl').textContent=run?T.pause:T.play;$('st').textContent=T.st.replace('{n}',off?4:5).replace('{d}',night?T.sn:T.sd)}
+$('dn').onclick=()=>{night=!night;say();draw()};$('pl').onclick=()=>{run=!run;say()};
+$('of').onclick=()=>{off=!off;if(off){for(const j of jobs)if(j.leg&&j.f===1){j.leg=1;load[1]--;j.f=pick();load[j.f]++;j.t=0}}say();draw()};
+new IntersectionObserver(e=>see=e[0].isIntersecting).observe(c);addEventListener('resize',size);
+if(!run)for(let i=0;i<5;i++)jobs.push({leg:1,t:.3+.12*i,f:i});
+size();say();document.fonts&&document.fonts.ready.then(draw);requestAnimationFrame(n=>{last=n;step(n)});
+const v=document.querySelector('video');new IntersectionObserver(e=>{if(e[0].isIntersecting&&run)v.play().catch(()=>{});else v.pause()},{threshold:.4}).observe(v)}
+</script>
+</body>
+</html>
