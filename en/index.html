@@ -127,6 +127,25 @@ details.d{border-bottom:1px solid var(--line)}.d summary{cursor:pointer;min-heig
 @media(max-height:560px){.hero{min-height:560px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .open h2{position:relative;z-index:3}
+.who .do{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.who .do a{position:relative;display:flex;align-items:flex-start;flex-direction:column;overflow:hidden;isolation:isolate;min-height:clamp(520px,47vw,660px);padding:clamp(26px,3vw,44px);border:0;border-radius:28px;text-decoration:none;color:var(--ink);background:var(--mist);grid-column:span 7}
+.who .do a:nth-child(2),.who .do a:nth-child(3){grid-column:span 5}
+.who .do img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.who .do a:hover img{transform:scale(1.035)}
+.who .do a:hover h3{color:inherit}
+.who .do h3{font-size:clamp(30px,3.3vw,50px)}
+.who .do p{max-width:34ch;margin-top:12px;font-size:clamp(17px,1.25vw,19px);line-height:1.5;color:inherit}
+.who .do strong{margin-top:14px}
+.who .do .dk{color:#fff;background:var(--night)}
+.who .do .dk::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#08111ae6,#08111a99 46%,#08111a00 78%)}
+.who .do .lo{justify-content:flex-end}
+.who .do .lo::after{background:linear-gradient(#08111a00 38%,#08111ae6 78%)}
+.who .do .st img{object-position:50% 100%}
+.who .do .so{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.who .do .so img{inset:auto 0 0;height:62%;object-fit:contain;transform:scale(1.22);mix-blend-mode:multiply}
+.who .do .so:hover img{transform:scale(1.26)}
+@media(max-width:860px){.who .do a,.who .do a:nth-child(n){grid-column:1/-1;min-height:500px;border-radius:24px}}
+@media(prefers-reduced-motion:reduce){.who .do img{transition:none}}
 </style>
 </head>
 <body>
@@ -151,11 +170,11 @@ details.d{border-bottom:1px solid var(--line)}.d summary{cursor:pointer;min-heig
 <section class="room" id="room" aria-label="Inside the farm"><div class="s"><div class="f"><img src="../assets/inside.webp" width="2560" height="1440" loading="lazy" alt="A narrow aisle between server racks, with a door open onto a wheat field"><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-wide="../assets/inside.mp4"></video></div></div></section>
 <p class="cap soft">The pictures and films on this site are AI-made visualizations, not photographs of an existing site.</p>
 
-<section class="p who" id="together"><div class="in"><h2>What can we do together?</h2>
-<a href="#check" data-t="site"><h3>Build a farm at your place</h3><p class="soft">For a kibbutz, moshav, council or factory. You give space and power, we bring and run the computers, and the community is paid under an agreement.<strong>Check if it fits you</strong></p></a>
-<a href="#check" data-t="site"><h3>Add solar power</h3><p class="soft">Have a free roof or land? We will check whether solar and batteries are worth adding, to supply part of the farm's power.<strong>Tell us what you have</strong></p></a>
-<a href="#check" data-t="gpu"><h3>Use the computers</h3><p class="soft">For companies and researchers who need powerful computers for AI, in Israel.<strong>Tell us what you need</strong></p></a>
-<a href="#check" data-t="deal"><h3>Invest or join</h3><p class="soft">For investors, equipment suppliers, operating companies and energy developers.<strong>Let's talk</strong></p></a></div></section>
+<section class="p who" id="together"><div class="in"><h2>What can we do together?</h2><div class="do">
+<a class="st" href="#check" data-t="site"><img src="../assets/do-site.webp" width="1280" height="1060" alt="" loading="lazy"><h3>Build a farm at your place</h3><p>For a kibbutz, moshav, council or factory. You give space and power, we bring and run the computers, and the community is paid under an agreement.<strong>Check if it fits you</strong></p></a>
+<a class="so" href="#check" data-t="site"><img src="../assets/do-solar.webp" width="1100" height="619" alt="" loading="lazy"><h3>Add solar power</h3><p>Have a free roof or land? We will check whether solar and batteries are worth adding, to supply part of the farm's power.<strong>Tell us what you have</strong></p></a>
+<a class="dk" href="#check" data-t="gpu"><img src="../assets/do-gpu.webp" width="920" height="1180" alt="" loading="lazy"><h3>Use the computers</h3><p>For companies and researchers who need powerful computers for AI, in Israel.<strong>Tell us what you need</strong></p></a>
+<a class="dk lo" href="#check" data-t="deal"><img src="../assets/do-net.webp" width="1500" height="778" alt="" loading="lazy"><h3>Invest or join</h3><p>For investors, equipment suppliers, operating companies and energy developers.<strong>Let's talk</strong></p></a></div></div></section>
 
 <section class="open" id="open"><div class="s"><h2>What’s inside</h2><div class="b"><canvas id="oc" width="1200" height="675" role="img" aria-label="Moving illustration: a small farm opens into its parts. Solar panels and roof rise, the front folds down, showing server racks and a cooling unit."></canvas><dl><div class="r" style="top:6%;--w:4%"><dt>Solar panels</dt><dd>Where the roof and the connection suit it.</dd></div><div class="r" style="top:26.5%;--w:4%"><dt>A closed shell</dt><dd>Noise and access hours are agreed with you first.</dd></div><div class="k" style="top:50%;--w:4%"><dt>GPU servers</dt><dd>For AI work, rendering and research.</dd></div><div class="r" style="top:52%;--w:8%"><dt>Cooling</dt><dd>Designed for the place, after the check.</dd></div></dl></div><p class="c">Illustration. The actual equipment is set after a site check.</p></div></section>
 

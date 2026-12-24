@@ -127,6 +127,25 @@ details.d{border-bottom:1px solid var(--line)}.d summary{cursor:pointer;min-heig
 @media(max-height:560px){.hero{min-height:560px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .open h2{position:relative;z-index:3}
+.who .do{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.who .do a{position:relative;display:flex;align-items:flex-start;flex-direction:column;overflow:hidden;isolation:isolate;min-height:clamp(520px,47vw,660px);padding:clamp(26px,3vw,44px);border:0;border-radius:28px;text-decoration:none;color:var(--ink);background:var(--mist);grid-column:span 7}
+.who .do a:nth-child(2),.who .do a:nth-child(3){grid-column:span 5}
+.who .do img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.who .do a:hover img{transform:scale(1.035)}
+.who .do a:hover h3{color:inherit}
+.who .do h3{font-size:clamp(30px,3.3vw,50px)}
+.who .do p{max-width:34ch;margin-top:12px;font-size:clamp(17px,1.25vw,19px);line-height:1.5;color:inherit}
+.who .do strong{margin-top:14px}
+.who .do .dk{color:#fff;background:var(--night)}
+.who .do .dk::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#08111ae6,#08111a99 46%,#08111a00 78%)}
+.who .do .lo{justify-content:flex-end}
+.who .do .lo::after{background:linear-gradient(#08111a00 38%,#08111ae6 78%)}
+.who .do .st img{object-position:50% 100%}
+.who .do .so{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.who .do .so img{inset:auto 0 0;height:62%;object-fit:contain;transform:scale(1.22);mix-blend-mode:multiply}
+.who .do .so:hover img{transform:scale(1.26)}
+@media(max-width:860px){.who .do a,.who .do a:nth-child(n){grid-column:1/-1;min-height:500px;border-radius:24px}}
+@media(prefers-reduced-motion:reduce){.who .do img{transition:none}}
 </style>
 </head>
 <body>
@@ -151,11 +170,11 @@ details.d{border-bottom:1px solid var(--line)}.d summary{cursor:pointer;min-heig
 <section class="room" id="room" aria-label="בתוך החווה"><div class="s"><div class="f"><img src="assets/inside.webp" width="2560" height="1440" loading="lazy" alt="מסדרון צר בין ארונות שרתים, ובקצהו דלת פתוחה אל שדה חיטה"><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-wide="assets/inside.mp4"></video></div></div></section>
 <p class="cap soft">התמונות והסרטונים באתר הם הדמיות שנוצרו ב-AI, לא צילום של אתר קיים.</p>
 
-<section class="p who" id="together"><div class="in"><h2>מה אפשר לעשות יחד?</h2>
-<a href="#check" data-t="site"><h3>להקים חווה ביישוב</h3><p class="soft">לקיבוץ, מושב, מועצה או מפעל. אתם נותנים מקום וחשמל, אנחנו מביאים ומפעילים את המחשבים, והיישוב מקבל תשלום לפי הסכם.<strong>בודקים אם זה מתאים לכם</strong></p></a>
-<a href="#check" data-t="site"><h3>לשלב חשמל סולארי</h3><p class="soft">יש גג או שטח פנוי? נבדוק אם כדאי להוסיף סולארי וסוללות, שיספקו חלק מהחשמל של החווה.<strong>ספרו לנו מה יש לכם</strong></p></a>
-<a href="#check" data-t="gpu"><h3>להשתמש במחשבים</h3><p class="soft">לחברות ולגופי מחקר שצריכים מחשבים חזקים לבינה מלאכותית, בישראל.<strong>ספרו לנו מה אתם צריכים</strong></p></a>
-<a href="#check" data-t="deal"><h3>להשקיע או להצטרף</h3><p class="soft">למשקיעים, לספקי ציוד, לחברות תפעול וליזמי אנרגיה.<strong>בואו נדבר</strong></p></a></div></section>
+<section class="p who" id="together"><div class="in"><h2>מה אפשר לעשות יחד?</h2><div class="do">
+<a class="st" href="#check" data-t="site"><img src="assets/do-site.webp" width="1280" height="1060" alt="" loading="lazy"><h3>להקים חווה ביישוב</h3><p>לקיבוץ, מושב, מועצה או מפעל. אתם נותנים מקום וחשמל, אנחנו מביאים ומפעילים את המחשבים, והיישוב מקבל תשלום לפי הסכם.<strong>בודקים אם זה מתאים לכם</strong></p></a>
+<a class="so" href="#check" data-t="site"><img src="assets/do-solar.webp" width="1100" height="619" alt="" loading="lazy"><h3>לשלב חשמל סולארי</h3><p>יש גג או שטח פנוי? נבדוק אם כדאי להוסיף סולארי וסוללות, שיספקו חלק מהחשמל של החווה.<strong>ספרו לנו מה יש לכם</strong></p></a>
+<a class="dk" href="#check" data-t="gpu"><img src="assets/do-gpu.webp" width="920" height="1180" alt="" loading="lazy"><h3>להשתמש במחשבים</h3><p>לחברות ולגופי מחקר שצריכים מחשבים חזקים לבינה מלאכותית, בישראל.<strong>ספרו לנו מה אתם צריכים</strong></p></a>
+<a class="dk lo" href="#check" data-t="deal"><img src="assets/do-net.webp" width="1500" height="778" alt="" loading="lazy"><h3>להשקיע או להצטרף</h3><p>למשקיעים, לספקי ציוד, לחברות תפעול וליזמי אנרגיה.<strong>בואו נדבר</strong></p></a></div></div></section>
 
 <section class="open" id="open"><div class="s"><h2>מה יש בפנים</h2><div class="b"><canvas id="oc" width="1200" height="675" role="img" aria-label="איור נע: חווה קטנה נפתחת לחלקים. פאנלים סולאריים וגג עולים, החזית נפתחת, ובפנים ארונות שרתים ויחידת קירור."></canvas><dl><div class="r" style="top:6%;--w:4%"><dt>פאנלים סולאריים</dt><dd>היכן שהגג והחיבור מתאימים.</dd></div><div class="r" style="top:26.5%;--w:4%"><dt>מעטפת סגורה</dt><dd>רעש ושעות גישה מסכמים איתכם מראש.</dd></div><div class="k" style="top:50%;--w:4%"><dt>שרתי GPU</dt><dd>לעבודות AI, לעיבוד גרפי ולמחקר.</dd></div><div class="r" style="top:52%;--w:8%"><dt>קירור</dt><dd>מתוכנן לפי המקום, אחרי הבדיקה.</dd></div></dl></div><p class="c">הדמיה. הציוד בפועל נקבע אחרי בדיקת המקום.</p></div></section>
 
