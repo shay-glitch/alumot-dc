@@ -156,6 +156,11 @@ details.d{border-bottom:1px solid var(--line)}.d summary{cursor:pointer;min-heig
 /* Bring the illustrated collaboration options directly beneath the hero. */
 section.who{padding-block:clamp(56px,8vw,112px)}
 .gd a{display:block;padding-block:24px;border-top:1px solid var(--line);text-decoration:none}.gd a:last-child{border-bottom:1px solid var(--line)}.gd a:hover h3{color:#a8650a}.gd p{color:var(--soft);margin-top:4px}.gd h2{margin-bottom:clamp(32px,4vw,60px)}
+
+/* Film, world examples and guide. Pages under /guide/ use assets/learn.css. */
+.fl{padding-block:clamp(56px,8vw,110px) clamp(20px,3vw,40px)}.fl h2{text-align:center;margin-bottom:clamp(24px,3vw,44px)}.fl video{opacity:1;display:block;width:100%;max-width:1120px;margin:auto;height:auto;aspect-ratio:16/9;border-radius:clamp(16px,2vw,28px);background:var(--night)}.fl p{text-align:center;font-size:15px;color:var(--soft);margin-top:14px}
+.world .lead{max-width:36em;margin-top:clamp(20px,2.4vw,32px)}.world ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.5vw,56px);margin-top:clamp(40px,5vw,72px)}.world li{border-top:2px solid var(--ink);padding-top:18px}.world li p{color:var(--soft);margin-top:8px}.world li a{color:var(--ink)}.world .small{margin-top:28px;max-width:62ch}
+@media(max-width:1000px){.world ul{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.world ul{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -188,13 +193,15 @@ section.who{padding-block:clamp(56px,8vw,112px)}
 <div class="plain3">
 <article><h3>מה היישוב מביא</h3><p>חדר תעשייתי שאינו בשימוש, או שטח למכולה. וגם הספק חשמל פנוי שכבר קיים בחיבור: קילוואט שהחיבור יכול לספק, ואתם לא צורכים עכשיו.</p></article>
 <article><h3>מה אלומות DC מביאה</h3><p>חדר או מכולת שרתי AI מוכנים לעבודה: תכנון, אישורים, ציוד, התקנה ותפעול מרחוק. היישוב לא משקיע כסף בהקמה.</p></article>
-<article><h3>מה היישוב מקבל</h3><p>הכנסה חודשית קבועה: שכירות קבועה, אחוז מההכנסות או שילוב. את החשמל מודדים במונה נפרד ומתחשבנים עליו בנפרד. אם עוצרים, מפנים את הציוד ומחזירים את המקום.</p></article>
+<article><h3>מה היישוב מקבל</h3><p>תשלום חודשי: שכירות קבועה, אחוז מההכנסות או שילוב. את החשמל מודדים במונה נפרד ומתחשבנים עליו בנפרד. אם עוצרים, מפנים את הציוד ומחזירים את המקום.</p></article>
 </div>
 <p class="gloss">שרתי AI הם מחשבים שמיועדים להריץ בינה מלאכותית. המעבדים החזקים שבתוכם נקראים GPU. בעברית פשוטה: זה כוח מחשוב כבד, לא מחשב משרדי.</p>
 </div></section>
 
 <section class="say in"><h2>מה זה חוות שרתים?</h2><p class="lead soft">חדר או מכולה עם מחשבים חזקים. חברות וגופי מחקר משלמים כדי להשתמש בהם מרחוק, בעיקר לבינה מלאכותית.</p><p class="lead soft" style="margin-top:1em">לא צריך להקים מבנה גדול. מתחילים בחדר אחד או במכולה אחת, על החשמל שכבר מגיע ליישוב.</p></section>
 
+
+<section class="fl in" id="film"><h2>הרעיון ב-40 שניות</h2><video controls playsinline preload="none" poster="assets/film-he.webp" width="1280" height="720" aria-label="סרטון הסבר: חוות שרתים ביישוב"><source src="assets/film-he.mp4" type="video/mp4"></video><p>סרטון הסבר קצר, בלי קול. ההדמיות נוצרו ב-AI.</p></section>
 
 <section class="room" id="room" aria-label="בתוך החווה"><div class="s"><div class="f"><img src="assets/inside.webp" width="2560" height="1440" loading="lazy" alt="מסדרון צר בין ארונות שרתים, ובקצהו דלת פתוחה אל שדה חיטה"><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-wide="assets/inside.mp4"></video></div></div></section>
 <p class="cap soft">התמונות והסרטונים באתר הם הדמיות שנוצרו ב-AI, לא צילום של אתר קיים.</p>
@@ -258,7 +265,9 @@ section.who{padding-block:clamp(56px,8vw,112px)}
 
 <section class="p en" id="energy"><div class="in"><h2>בשיתוף אלומות אנרגיה.</h2><p class="lead soft">אלומות אנרגיה מקדמת מערכות סולאריות על גגות של בתים משותפים, במודל פשוט: שוכרים את הגג, מקימים בלי עלות לדיירים וחולקים עם הבניין את ההכנסות.</p><p class="lead soft">אלומות DC לוקחת את אותו רעיון לחוות שרתים. קודם בודקים את החשמל שכבר יש, ואחר כך אם כדאי להוסיף סולארי, סוללות או גז טבעי.</p></div></section>
 
-<section class="p gd" id="guides"><div class="in"><h2>רוצים להבין יותר?</h2><div><a href="/guide/"><h3>איך עובדת חוות שרתים קטנה</h3><p>המדריך הבסיסי, עם המחשה: כמה חוות שעובדות יחד כמו אחת.</p></a><a href="/guide/power/"><h3>כמה חשמל פנוי יש לכם?</h3><p>איך קוראים את החיבור שלכם, מה ההבדל בין קילוואט לקוט"ש, וכמה מחשבים זה יכול להפעיל.</p></a><a href="/guide/pilot/"><h3>איך נראה פיילוט, משיחה ועד החלטה</h3><p>מה בודקים, מה כותבים בהסכם, מה מודדים ואיך יוצאים אם זה לא מתאים.</p></a><a href="/guide/world/"><h3>חוות שרתים קטנות בעולם ובישראל</h3><p>מי כבר עושה את זה, באיזה גודל, ומה הכללים בישראל אומרים על חוות קטנות.</p></a></div></div></section>
+<section class="p world" id="world"><div class="in"><h2>איפה זה כבר קיים?</h2><p class="lead soft">החוות של ChatGPT ודומיו הן ענקיות. אבל יש בעולם גם חוות קטנות, בתוך מבנים שכבר היו שם.</p><ul><li><h3>טקסס, ארצות הברית</h3><p>המתקן שמשרת את OpenAI, החברה של ChatGPT. לפי הערכה מנובמבר 2026, 824,000 קילוואט. <a href="https://epoch.ai/data/ai-data-centers/directory/openai-stargate-abilene" target="_blank" rel="noopener">מקור</a></p></li><li><h3>מודיעין</h3><p>8,000 קילוואט וכ-4,000 מעבדים, מאוקטובר 2025. חלק מהם משמש את מחשב העל הלאומי. <a href="https://www.jpost.com/business-and-innovation/article-871239" target="_blank" rel="noopener">מקור</a></p></li><li><h3>אלסקה, ארצות הברית</h3><p>פיילוט של 170 קילוואט בתוך תחנה הידרואלקטרית קטנה, בשביל חברת החשמל המקומית ועסקים באזור. <a href="https://www.nlr.gov/grid/news/program/2026/in-alaska-a-data-center-inside-a-power-plant-inside-a-microgrid" target="_blank" rel="noopener">מקור</a></p></li><li><h3>אקסמות', אנגליה</h3><p>12 שרתים במרכז ספורט של מועצה. החום שלהם מחמם את הבריכה, וצריכת הגז שלה ירדה ב-62%. <a href="https://eastdevon.gov.uk/news/2023/03/exmouth-swimming-pool-is-heated-by-a-uk-first-in-technology-heating-solutions/" target="_blank" rel="noopener">מקור</a></p></li><li><h3>הולנד</h3><p>חברת Leafcloud מתקינה שרתים בבנייני מגורים, ומשתמשת בחום למים חמים. <a href="https://leaf.cloud/faq/" target="_blank" rel="noopener">מקור</a></p></li><li><h3>גרמניה</h3><p>חברת windCORES מפעילה שרתים בתוך טורבינות רוח ומוכרת מהן שירותי ענן. <a href="https://www.windcores.de/en/" target="_blank" rel="noopener">מקור</a></p></li></ul><p class="small">הדוגמאות נועדו להסביר את התחום. החברות האלה אינן שותפות שלנו. <a href="/guide/world/">עוד דוגמאות והכללים בישראל</a></p></div></section>
+
+<section class="p gd" id="guides"><div class="in"><h2>רוצים להבין יותר?</h2><div><a href="/guide/"><h3>איך עובדת חוות שרתים קטנה</h3><p>המדריך הבסיסי, עם המחשה: כמה חוות שעובדות יחד כמו אחת.</p></a><a href="/guide/power/"><h3>כמה חשמל פנוי יש לכם?</h3><p>איך קוראים את החיבור שלכם, מה ההבדל בין קילוואט לקוט"ש, וכמה מחשבים זה יכול להפעיל.</p></a><a href="/guide/pilot/"><h3>איך נראה פיילוט, משיחה ועד החלטה</h3><p>מה בודקים, מה כותבים בהסכם, מה מודדים ואיך יוצאים אם זה לא מתאים.</p></a><a href="/guide/world/"><h3>חוות שרתים קטנות בעולם ובישראל</h3><p>מי כבר עושה את זה, באיזה גודל, ומה הכללים בישראל אומרים על חוות קטנות.</p></a><a href="/guide/what-is-a-server-farm/"><h3>מה זו חוות שרתים, ואיפה הן נמצאות</h3><p>מה קורה כששואלים את ChatGPT שאלה, מי צריך את המחשבים האלה, ומה ההבדל בין טקסס למודיעין.</p></a><a href="/guide/heat-and-noise/"><h3>לאן הולך החום, ומה עם הרעש?</h3><p>מה יוצא מחוות שרתים, איפה כבר מחממים בו בריכה, ואיך בודקים רעש מול הבתים.</p></a><a href="/guide/before-you-sign/"><h3>12 שאלות לפני שחותמים</h3><p>רשימה לישיבת ועד או מועצה: תשלום, אישורים, ביטוח, רעש ודרך יציאה.</p></a></div></div></section>
 <section class="p ask" id="ask"><div class="in"><div class="h"><h2>מה ששואלים אותנו.</h2><p class="soft">לא מצאתם תשובה? כתבו לנו, ונענה גם אם התשובה היא שעוד לא יודעים.</p><a class="btn" href="mailto:shay@alumotdc.com,david@alumotdc.com">שאלה במייל</a></div><div>
 <details class="d" open><summary>זה עולה ליישוב כסף?</summary><p>המחשבים, ההתקנה והתפעול עלינו. אם יהיה צורך בעבודות במקום, למשל בחשמל או בסיבים, נסכם מראש ובכתב מי משלם על מה.</p></details>
 <details class="d"><summary>מה פירוש "חוות שרתים מבוזרת"?</summary><p>רשת מבוזרת היא כמה חוות קטנות במקומות שונים, במקום מרכז נתונים אחד גדול. הן מיועדות להתחבר בסיבים ולהיות מנוהלות יחד, כמו כמה מחסנים קטנים שעובדים כרשת אחת.</p></details>
@@ -313,7 +322,7 @@ status();check();if(L==='he'&&location.hash==='#en')location.replace('en/');
 /* ---------- films, scroll scenes ---------- */
 {
 const R=document.documentElement,$=i=>document.getElementById(i),mq=matchMedia('(prefers-reduced-motion:reduce)'),lite=navigator.connection?.saveData;
-const vids=[...document.querySelectorAll('video')],seen=new Set();
+const vids=[...document.querySelectorAll('video[data-wide]')],seen=new Set();
 const quiet=()=>mq.matches||lite||R.classList.contains('still');
 function run(v){if(quiet()||!seen.has(v)){v.pause();return}
  const want=v.dataset.tall&&innerWidth<=innerHeight?v.dataset.tall:v.dataset.wide;if(v.getAttribute('src')!==want){v.classList.remove('go');v.src=want}v.play().catch(()=>{})}
