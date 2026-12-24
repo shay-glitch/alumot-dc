@@ -152,13 +152,16 @@ details.d{border-bottom:1px solid var(--line)}.d summary{cursor:pointer;min-heig
 @media(max-width:860px){.who .do a,.who .do a:nth-child(n){grid-column:1/-1;min-height:500px;border-radius:24px}}
 @media(prefers-reduced-motion:reduce){.who .do img{transition:none}}
 
+
+/* Bring the illustrated collaboration options directly beneath the hero. */
+section.who{padding-block:clamp(56px,8vw,112px)}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header id="hd"><nav class="in" aria-label="תפריט ראשי">
 <a class="logo" href="#top"><svg viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 34Q15 26 15 19T5 4M16 34V2M28 34Q17 26 17 19T27 4"/></svg>אלומות DC</a>
-<a class="l m" href="#plain">מה עושים יחד</a><a class="l m" href="#deal">מה יוצא לכם</a><a class="l m" href="#how">איך זה עובד</a><a class="l m" href="#check">בדיקת התאמה</a><a class="l m" href="#ask">שאלות</a><a class="l m" href="#contact">יצירת קשר</a>
+<a class="l m" href="#together">מה אפשר לעשות יחד</a><a class="l m" href="#deal">מה יוצא לכם</a><a class="l m" href="#how">איך זה עובד</a><a class="l m" href="#check">בדיקת התאמה</a><a class="l m" href="#ask">שאלות</a><a class="l m" href="#contact">יצירת קשר</a>
 <a class="l" href="en/" lang="en" hreflang="en">English</a>
 <details class="menu" id="menu"><summary>תפריט</summary><div><a href="#plain">מה עושים יחד</a><a href="#together">ארבעה מסלולים</a><a href="#deal">מה יוצא לכם</a><a href="#how">איך זה עובד</a><a href="#check">בדיקת התאמה</a><a href="#ask">שאלות</a><a href="#contact">יצירת קשר</a></div></details>
 </nav></header>
@@ -171,6 +174,12 @@ details.d{border-bottom:1px solid var(--line)}.d summary{cursor:pointer;min-heig
 <div class="act"><a class="btn" href="#check" data-t="site">בודקים אם זה מתאים לכם</a><a class="btn clear" href="mailto:shay@alumotdc.com,david@alumotdc.com">כתבו לנו במייל</a></div></div>
 <button class="still" id="still" type="button" aria-pressed="false" aria-label="עצירת התנועה"><svg class="a" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><svg class="b" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg></button>
 </section>
+
+<section class="p who" id="together"><div class="in"><h2>מה אפשר לעשות יחד?</h2><div class="do">
+<a class="st" href="#check" data-t="site"><img src="assets/do-site.webp" width="1280" height="1060" alt="" loading="lazy"><h3>להקים חווה ביישוב</h3><p>לקיבוץ, מושב, מועצה, מפעל או פארק תעשייה. אתם נותנים מקום וחשמל פנוי, אנחנו מביאים ומפעילים את המחשבים. הצעד הבא: בדיקה קצרה, בלי התחייבות.<strong>לבדיקת התאמה קצרה</strong></p></a>
+<a class="so" href="#check" data-t="site"><img src="assets/do-solar.webp" width="1100" height="619" alt="" loading="lazy"><h3>לשלב חשמל סולארי</h3><p>יש גג או שטח פנוי? נבדוק אם כדאי להוסיף סולארי וסוללות, שיספקו חלק מהחשמל של החווה. הצעד הבא: ספרו לנו מה יש אצלכם.<strong>ספרו לנו מה יש לכם</strong></p></a>
+<a class="dk" href="#check" data-t="gpu"><img src="assets/do-gpu.webp" width="920" height="1180" alt="" loading="lazy"><h3>להשתמש במחשבים</h3><p>לחברות ולגופי מחקר שצריכים כוח מחשוב ל-AI. שרתי AI הם מחשבים חזקים עם מעבדי GPU. הצעד הבא: ספרו מה אתם מריצים, ונגיד ביושר מה זמין.<strong>ספרו מה אתם מריצים</strong></p></a>
+<a class="dk lo" href="#check" data-t="deal"><img src="assets/do-net.webp" width="1500" height="778" alt="" loading="lazy"><h3>להשקיע או להצטרף</h3><p>למשקיעים, לספקי ציוד, לחברות תפעול ולשותפי אנרגיה. הצעד הבא: פותחים שיחה במייל עם שי ודוד.<strong>פותחים שיחה במייל</strong></p></a></div></div></section>
 
 <section class="plain" id="plain"><div class="in">
 <h2>במילים פשוטות:<br>מה עושים יחד?</h2>
@@ -189,11 +198,7 @@ details.d{border-bottom:1px solid var(--line)}.d summary{cursor:pointer;min-heig
 <section class="room" id="room" aria-label="בתוך החווה"><div class="s"><div class="f"><img src="assets/inside.webp" width="2560" height="1440" loading="lazy" alt="מסדרון צר בין ארונות שרתים, ובקצהו דלת פתוחה אל שדה חיטה"><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-wide="assets/inside.mp4"></video></div></div></section>
 <p class="cap soft">התמונות והסרטונים באתר הם הדמיות שנוצרו ב-AI, לא צילום של אתר קיים.</p>
 
-<section class="p who" id="together"><div class="in"><h2>מה אפשר לעשות יחד?</h2><div class="do">
-<a class="st" href="#check" data-t="site"><img src="assets/do-site.webp" width="1280" height="1060" alt="" loading="lazy"><h3>להקים חווה ביישוב</h3><p>לקיבוץ, מושב, מועצה, מפעל או פארק תעשייה. אתם נותנים מקום וחשמל פנוי, אנחנו מביאים ומפעילים את המחשבים. הצעד הבא: בדיקה קצרה, בלי התחייבות.<strong>לבדיקת התאמה קצרה</strong></p></a>
-<a class="so" href="#check" data-t="site"><img src="assets/do-solar.webp" width="1100" height="619" alt="" loading="lazy"><h3>לשלב חשמל סולארי</h3><p>יש גג או שטח פנוי? נבדוק אם כדאי להוסיף סולארי וסוללות, שיספקו חלק מהחשמל של החווה. הצעד הבא: ספרו לנו מה יש אצלכם.<strong>ספרו לנו מה יש לכם</strong></p></a>
-<a class="dk" href="#check" data-t="gpu"><img src="assets/do-gpu.webp" width="920" height="1180" alt="" loading="lazy"><h3>להשתמש במחשבים</h3><p>לחברות ולגופי מחקר שצריכים כוח מחשוב ל-AI. שרתי AI הם מחשבים חזקים עם מעבדי GPU. הצעד הבא: ספרו מה אתם מריצים, ונגיד ביושר מה זמין.<strong>ספרו מה אתם מריצים</strong></p></a>
-<a class="dk lo" href="#check" data-t="deal"><img src="assets/do-net.webp" width="1500" height="778" alt="" loading="lazy"><h3>להשקיע או להצטרף</h3><p>למשקיעים, לספקי ציוד, לחברות תפעול ולשותפי אנרגיה. הצעד הבא: פותחים שיחה במייל עם שי ודוד.<strong>פותחים שיחה במייל</strong></p></a></div></div></section>
+
 
 <section class="open" id="open"><div class="s"><h2>מה יש בפנים</h2><div class="b"><canvas id="oc" width="1200" height="675" role="img" aria-label="איור נע: חווה קטנה נפתחת לחלקים. פאנלים סולאריים וגג עולים, החזית נפתחת, ובפנים ארונות שרתים ויחידת קירור."></canvas><dl><div class="r" style="top:6%;--w:4%"><dt>פאנלים סולאריים</dt><dd>היכן שהגג והחיבור מתאימים.</dd></div><div class="r" style="top:26.5%;--w:4%"><dt>מעטפת סגורה</dt><dd>רעש ושעות גישה מסכמים איתכם מראש.</dd></div><div class="k" style="top:50%;--w:4%"><dt>שרתי GPU</dt><dd>מחשבים חזקים לבינה מלאכותית, לעיבוד גרפי ולמחקר. GPU הוא המעבד הכבד שבתוכם.</dd></div><div class="r" style="top:52%;--w:8%"><dt>קירור</dt><dd>מתוכנן לפי המקום, אחרי הבדיקה.</dd></div></dl></div><p class="c">הדמיה. הציוד בפועל נקבע אחרי בדיקת המקום.</p></div></section>
 
